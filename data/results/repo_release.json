@@ -1,8 +1,7 @@
 {
  "tag": "tse-v1.0",
- "commit": "f5121ac9086734f1a84ccfac7a1fe514a9d1fddb",
- "repository": "https://github.com/lamquocdat01/no-free-credit-ress-artifact",
- "note": "IEEE TSE version: v1.2 data unchanged plus the extension E5-E7 fixed at tag prereg-17-p6 (commit b826998); local tag, push pending the author's decision",
+ "repository": "https://github.com/lamquocdat01/no-free-credit-artifact",
+ "note": "IEEE TSE version (v1.1 package): code and result files as of data_commit; tag tse-v1.0 points to the next commit, which adds the rebuilt manuscript PDFs and this file. Base-study numbers unchanged; extension E5-E7 fixed at tag prereg-17-p6.",
  "analysis_plan": {
   "tag": "prereg-17-p6",
   "commit": "b826998",
@@ -10,16 +9,17 @@
  },
  "previous": [
   {
-   "tag": "ress-v1.2",
+   "version": "v1.2 (48-scene domain)",
    "commit": "890465bd9267486d4e1aea348ab13fafee7cef13"
   },
   {
-   "tag": "ress-v1.1",
+   "version": "v1.1 (76 scenes)",
    "commit": "22da0795de098af5e1bc229918e1a6d3b105997e"
   },
   {
-   "tag": "ress-v1.0",
+   "version": "v1.0 (78 scenes)",
    "commit": "b60195a56383c9d3adf5aa00d4bb847421eb41c8"
   }
- ]
+ ],
+ "data_commit": "e87e23056848c46122ca489c44c137e3ffc684a8"
 }

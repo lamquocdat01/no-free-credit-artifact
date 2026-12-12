@@ -126,6 +126,7 @@ def main():
                       " ", body)  # layout
         body = re.sub(r"\\(cite|ref|label|input|includegraphics|href|url|begin|end|setlength|IEEEPARstart)\{[^}]*\}(\{[^}]*\})?",
                       " ", body)
+        body = re.sub(r"\\texttt\{[0-9a-f]{7,40}\}", " ", body)   # git commit hashes, not numbers
         body = re.sub(r"\\n[A-Za-z]+(\{\})?", " ", body)
         typed = re.findall(r"(?<![A-Za-z\\])\d+(?:\.\d+)?", body)
         ALLOW = {"0", "1", "2", "3", "4", "5", "6", "7.5", "8", "10", "12", "15", "16", "20", "24", "25", "32", "44", "48",
