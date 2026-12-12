@@ -1,9 +1,18 @@
 {
- "tag": "ress-v1.2",
- "commit": "890465bd9267486d4e1aea348ab13fafee7cef13",
+ "tag": "tse-v1.0",
+ "commit": "f5121ac9086734f1a84ccfac7a1fe514a9d1fddb",
  "repository": "https://github.com/lamquocdat01/no-free-credit-ress-artifact",
- "note": "commit A''' (data + code, label-based static domain: CDnet without PTZ/cameraJitter/nightVideos/turbulence, LASIESTA without SM/MC) tagged before the manuscript commit; cited in the Data availability statement",
+ "note": "IEEE TSE version: v1.2 data unchanged plus the extension E5-E7 fixed at tag prereg-17-p6 (commit b826998); local tag, push pending the author's decision",
+ "analysis_plan": {
+  "tag": "prereg-17-p6",
+  "commit": "b826998",
+  "sha256_PREREG_17_P6.md": "e56a1cc07dca60d6e51950a4b35c6a498093b277923f51eb8cd60b09b5a34626"
+ },
  "previous": [
+  {
+   "tag": "ress-v1.2",
+   "commit": "890465bd9267486d4e1aea348ab13fafee7cef13"
+  },
   {
    "tag": "ress-v1.1",
    "commit": "22da0795de098af5e1bc229918e1a6d3b105997e"
