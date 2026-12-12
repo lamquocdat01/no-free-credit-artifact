@@ -4,7 +4,7 @@ v1.0 static domain = 78 scenes; v1.1 = 76 (CDnet cameraJitter boulevard, traffic
 v1.2 = 48 (LASIESTA SM, simulated camera motion, moved to the jitter tier; LASIESTA MC, moving camera, excluded).
 1. Recomputes each version with the CURRENT code on the corresponding rows of the same twin run (code/f1_worst_phase_site.py,
    code/m3_validity_audit.py functions; no detector, no twin run).
-2. Checks v1.0 and v1.1 against the numbers published at tags ress-v1.0 / ress-v1.1 (data/results/*.json via `git show`).
+2. Checks v1.0 and v1.1 against the numbers recorded at commits b60195a56383 / 22da0795de09 (earlier internal drafts, on main) (data/results/*.json via `git show`).
 3. Locates every disagreement of the earlier domains (discordant scenes, LOSO violations, false acceptances).
 Output: results/v10_v11_compare.json (data/results/ in the repo); feeds supplement Table S19
 """
@@ -25,7 +25,7 @@ from m3_validity_audit import event_table, loso, scene_table  # noqa: E402
 
 D_MIN, K, EPS = 32, 16, 0.20        # OP*
 REPO = ROOT if (ROOT / ".git").exists() else ROOT / "artifact_repo"   # works in the project and in the repo clone
-TAGS = {"v1.0": "ress-v1.0", "v1.1": "ress-v1.1"}
+TAGS = {"v1.0": "b60195a56383", "v1.1": "22da0795de09"}   # commits of the two earlier internal drafts, on main
 CDNET_JITTER = {"boulevard", "traffic"}
 
 

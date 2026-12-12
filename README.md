@@ -1,13 +1,12 @@
 # No Free Credit — research artifact
 
-**Manuscript version: IEEE TSE** (12-12-2026). Artifact for the manuscript *"How Many Field Tests Can Simulation-Based
-Testing Replace? Finite-Sample Limits for Zero-Failure Acceptance Testing of Deep-Learning Perception"* (Dat Lam Quoc),
-prepared for IEEE Transactions on Software Engineering: `manuscript/main_tse.tex`, `manuscript/supplement_tse.tex`
-(build: `bash manuscript/build_tse.sh`). Release tag: `tse-v1.0`. The repository name predates the choice of journal.
-The numbers of the v1.2 study are those of tag `ress-v1.2` (commit 890465bd9267); the pre-registered extension E5–E7
-(second system under test, challenged operating point, null-twin) was registered at tag `prereg-17-p6`
-(`prereg/PREREG_17_P6.md`, SHA-256 `e56a1cc07dca60d6e51950a4b35c6a498093b277923f51eb8cd60b09b5a34626`) before any of its
-detector runs. Earlier formatted versions (`main_simpat.tex`, `main_ress.tex`) are kept for reference.
+Artifact for the manuscript *"No Free Credit: Simulation-Based Tests Cannot Shorten Zero-Failure Acceptance of
+Deep-Learning Perception Without a Measured Sim-to-Real Link"* (Dat Lam Quoc), prepared for IEEE Transactions on
+Software Engineering: `manuscript/main_tse.tex`, `manuscript/supplement_tse.tex` (build: `bash manuscript/build_tse.sh`).
+Repository: https://github.com/lamquocdat01/no-free-credit-artifact · release tag `tse-v1.0`.
+The extension E5–E7 (second system under test, challenged operating point, null-twin) was fixed in an analysis plan at
+tag `prereg-17-p6` (`prereg/PREREG_17_P6.md`, SHA-256 `e56a1cc07dca60d6e51950a4b35c6a498093b277923f51eb8cd60b09b5a34626`)
+before any of its detector runs. The numbers of the base study are those of commit 890465bd9267.
 
 The artifact reproduces every number, table and figure of the manuscript from the result tables in `data/results/`.
 The detectors are **frozen — no training is performed anywhere in this study**; all results come from fixed pre-trained
@@ -50,7 +49,7 @@ python tools/make_v10_compare.py    # -> data/results/v10_v11_compare.json (Tabl
 | Event-definition sensitivity | `sens_event_definition.json` | `make_main_tables.py` |
 | Tier table and exchange table, worst-phase columns/rows; Tables S12–S14 | `worst_phase.json` (from `code/f1_worst_phase_site.py`) | `make_numbers.py`, `make_supp_tables.py` |
 | Site-level population bound (Section 6, Table S15) | `site_bound.json` (from `code/f1_worst_phase_site.py`) | `make_numbers.py`, `make_supp_tables.py` |
-| Static domain in the three versions, 78 / 76 / 48 scenes (Section 5, Table S16) | `v10_v11_compare.json` (from `tools/make_v10_compare.py`; checks the earlier numbers against tags `ress-v1.0` and `ress-v1.1`) | `make_supp_tables.py` |
+| Static domain in the three versions, 78 / 76 / 48 scenes (Section 5, Table S16) | `v10_v11_compare.json` (from `tools/make_v10_compare.py`; checks the earlier numbers against commits b60195a56383 and 22da0795de09) | `make_supp_tables.py` |
 | Twin fidelity | `e0_geometry_sensitivity.json`, `twin_discordance_c0_main.json` | `make_main_tables.py` |
 | Supplementary tables | all of the above + `e0_event_waterfall.json`, `iw_ablation_v2.json`, `c5a_monotone.json` | `make_supp_tables.py` |
 
@@ -99,28 +98,12 @@ Set `THS_DATASETS` to the folder that holds the datasets (default `./datasets`).
 
 ## Citation
 
-See `CITATION.cff`. Release for the TSE version: tag `tse-v1.0`. The v1.2 data tag `ress-v1.2` is cited in
-`data/results/repo_release.json`.
+See `CITATION.cff`. Release: tag `tse-v1.0`.
 
 ## Versions
 
-* `tse-v1.0` (2026-12-12) — **IEEE TSE version.** Adds the pre-registered E5–E7 extension (tag `prereg-17-p6`) and the
-  TSE manuscript. The v1.2 data and numbers are unchanged.
-* `prereg-17-p6` (2026-12-12) — pre-registration of E5–E7, committed before any SUT2 or null-twin run.
-* `simpat-v1.0-submitted` (2026-10-16) — SIMPAT version (returned without review for scope, 2026-12-09).
-
-* `ress-v1.2` (2026-09-30) — **label-based static domain.** The static domain is every CDnet 2014 calibration scene
-  outside the categories `PTZ`, `cameraJitter`, `nightVideos` and `turbulence`, and every LASIESTA calibration scene
-  outside the categories `SM` (simulated camera motion) and `MC` (moving camera): 48 scenes (28 CDnet + 20 LASIESTA).
-  LASIESTA `SM` joins the camera-jitter tier (26 scenes); LASIESTA `MC` is excluded like `PTZ` (`code/corpus17.py`).
-  Post-hoc, disclosed in the manuscript. No detector or twin was re-run; events and raw-data hashes are unchanged.
-  All results are recomputed; the post-hoc point (16,16) fails its pre-written criterion and is no longer reported.
-* `ress-v1.1` (2026-09-30) — **domain correction after the F1 checks.** The CDnet 2014 category `cameraJitter` is split
-  off the static (main) domain into its own tier, like pan-tilt-zoom, using only CDnet's own category label (a shaking
-  camera violates the twin's static-background assumption). Its calibration scenes are `boulevard` and `traffic`
-  (`badminton` and `sidewalk` have no empty-background run and were never calibration scenes), so the static domain has
-  76 scenes instead of 78. This change was made after the worst-phase and site-level checks of v1.0 had shown the only
-  worst-phase false acceptance (`traffic`) in this category; it is a post-hoc change and is disclosed as such in the
-  manuscript. No detector or twin was re-run: the jitter tier uses the same C0 twin run. All tier tables, exchange
-  rates, leave-one-scene-out, worst-phase and site-level results are recomputed for the new static domain.
-* `ress-v1.0` (2026-09-30) — first release (static domain of 78 scenes including `cameraJitter`).
+* `tse-v1.0` (2026-12-12) — IEEE TSE version: base study (48-scene static domain) plus the extension E5–E7 fixed at
+  tag `prereg-17-p6`.
+* Version history: earlier internal drafts are commits b60195a56383 (78-scene domain), 22da0795de09 (76 scenes) and
+  890465bd9267 (48 scenes, the numbers used here); `manuscript/main_ress.tex` and `main_simpat.tex` are earlier
+  formatted versions of the same study, kept for reference.

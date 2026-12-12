@@ -95,7 +95,13 @@ the two-tier procedure of Result~2 with every simulator. Three numbers of the ma
 frames with a width clamp (\nClampShare, file \texttt{e0\_geometry\_sensitivity.json}), the night held-out median
 discordance (\nNightHeldD{} on \nNightHeldN{} events, \texttt{twin\_tiers.json}) and the event count under the original
 definition (\nOrigN, \texttt{twin\_discordance\_c0\_main\_main48.json}); all are in the artifact. The clamp share and Table~\ref{tab:aspect} count twin frame rows (event $\times$ variant $\times$ frame,
-stopped early at 48 covered residues), not the field foreground frames of the main text.\par\endgroup
+stopped early at 48 covered residues; \nPsixFrameRows{} rows), not the field foreground frames of the main text. They
+measure two different things: the clamp share counts rows whose rendered width reached the bound of $\pm10\%$ of the box
+width under the builder's pixel rule, which allows half a pixel of rounding (\nPsixClampRows{} rows), whereas the
+rows of Table~\ref{tab:aspect} with $|$aspect err.$|>10\%$ number \nPsixAspectRows{} (\nPsixAspectShare). Every one of these
+is clamped; the other \nPsixClampExtraRows{} clamped rows have $|$aspect err.$|\le10\%$ and lie on small boxes (median width
+\nPsixClampSmallW{} px against \nPsixBoxWidthAll{} px over all rows), where rounding alone reaches the bound
+(\texttt{p6d\_clamp\_reconcile.json}).\par\endgroup
 
 \section{Twin construction and licences}\label{sec:twin}
 \paragraph{Construction.} Per scene, the background plate is the per-pixel median of up to 60 frames without ground-truth

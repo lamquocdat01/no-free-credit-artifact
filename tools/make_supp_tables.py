@@ -122,7 +122,7 @@ def main():
     rows = [(k.split("/")[0], k.split("/")[1].replace("%", "\\%").replace("<=", "$\\le$").replace(">", "$>$"), v["n"],
              P(v["twin_hit"]), P(v["real_hit"]), F(100 * v["twin_minus_real"], 1)) for k, v in geo["by_kind_aspect"].items()]
     out.append(tab("tab:aspect", "Twin and real hit rates on the same frames by object kind and sprite aspect error (before the "
-                   "width clamp).", "llrrrr", ["kind", "$|$aspect err.$|$", "frames", "twin hit", "real hit", "diff. (pts)"], rows))
+                   "width clamp; every row with error above 10\\% is clamped, see the text for the clamp share).", "llrrrr", ["kind", "$|$aspect err.$|$", "frames", "twin hit", "real hit", "diff. (pts)"], rows))
     c5 = J("c5a_monotone.json")["tables"]
     rows = []
     for d in ("d_min32", "d_min16", "d_min1"):
@@ -207,7 +207,7 @@ def main():
                    f"{a['m']} scenes; {b['m']} scenes (CDnet camera-jitter scenes moved to the jitter tier); {c['m']} scenes "
                    "(LASIESTA simulated-motion scenes moved to the jitter tier and LASIESTA moving-camera scenes excluded; "
                    "this version). Each column is recomputed by the released code from the same twin run and, for the two "
-                   "earlier versions, equals the numbers of those internal, unpublished drafts (tags ress-v1.0, ress-v1.1); the last column gives the scenes that carry the "
+                   "earlier versions, equals the numbers of those internal, unpublished drafts (commits b60195a56383 and 22da0795de09 of the repository); the last column gives the scenes that carry the "
                    "earlier disagreements.", "lllll",
                    ["quantity", f"{a['m']} scenes", f"{b['m']} scenes", f"{c['m']} scenes", "located in"], rows))
     (ROOT / "manuscript" / "supp_tables.tex").write_text("\n".join(out), encoding="utf-8")

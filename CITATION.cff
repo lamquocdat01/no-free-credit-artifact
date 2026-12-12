@@ -9,7 +9,7 @@ authors:
 version: "tse-v1.0"
 date-released: "2026-12-12"
 license: "MIT AND CC-BY-4.0"
-repository-code: "https://github.com/lamquocdat01/no-free-credit-ress-artifact"
+repository-code: "https://github.com/lamquocdat01/no-free-credit-artifact"
 keywords:
   - reliability demonstration
   - zero-failure testing

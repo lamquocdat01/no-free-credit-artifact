@@ -125,6 +125,15 @@ def build():
             add(f"PsixNull{S}{P}Equiv", "yes" if t["equivalent"] else "no", f"{sut} {pt} equivalent within +-2 pp (post hoc)")
     add("PsixScenesVone", json.load(open(RES / "v10_v11_compare.json", encoding="utf-8"))["versions"]["v1.0"]["m"],
         "static scenes in the first (78-scene) domain version (v10_v11_compare.json)")
+    cr = json.load(open(RES / "p6d_clamp_reconcile.json", encoding="utf-8"))   # P6d reconciliation (tools/p6d_clamp_reconcile.py)
+    th = lambda x: f"{x:,}".replace(",", "{,}")
+    add("PsixClampRows", th(cr["clamp_pixel_rule"]), "twin frame rows with a width clamp (pixel rule, 0.5 px tolerance)")
+    add("PsixAspectRows", th(cr["aspect_gt10"]), "twin frame rows with |aspect error| > 10% (Table S9 bins)")
+    add("PsixFrameRows", th(cr["n_rows"]), "twin frame rows in the frame-level geometry check")
+    add("PsixAspectShare", pct(cr["aspect_gt10"] / cr["n_rows"], 1), "share of twin frame rows with |aspect error| > 10%")
+    add("PsixClampExtraRows", th(cr["clamp_not_aspect"]), "rows clamped by pixel rounding with |aspect error| <= 10%")
+    add("PsixClampSmallW", int(cr["median_box_width_px_clamp_not_aspect"]), "median box width (px) of those rows")
+    add("PsixBoxWidthAll", int(cr["median_box_width_px_all"]), "median box width (px) of all rows")
     for j in range(5):
         b = ad["bounds"][f"J{j}"]
         nm = "ZeroOneTwoThreeFour"[0:0] + ["Zero", "One", "Two", "Three", "Four"][j]

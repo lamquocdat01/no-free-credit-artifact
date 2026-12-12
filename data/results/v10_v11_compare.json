@@ -1,14 +1,14 @@
 {
   "meta": {
-    "doc": "Static-domain versions at OP* (supplement table S19; Section 6 sentence).\n\nv1.0 static domain = 78 scenes; v1.1 = 76 (CDnet cameraJitter boulevard, traffic moved to the jitter tier);\nv1.2 = 48 (LASIESTA SM, simulated camera motion, moved to the jitter tier; LASIESTA MC, moving camera, excluded).\n1. Recomputes each version with the CURRENT code on the corresponding rows of the same twin run (code/f1_worst_phase_site.py,\n   code/m3_validity_audit.py functions; no detector, no twin run).\n2. Checks v1.0 and v1.1 against the numbers published at tags ress-v1.0 / ress-v1.1 (data/results/*.json via `git show`).\n3. Locates every disagreement of the earlier domains (discordant scenes, LOSO violations, false acceptances).\nOutput: results/v10_v11_compare.json (data/results/ in the repo); feeds supplement Table S19",
+    "doc": "Static-domain versions at OP* (supplement table S19; Section 6 sentence).\n\nv1.0 static domain = 78 scenes; v1.1 = 76 (CDnet cameraJitter boulevard, traffic moved to the jitter tier);\nv1.2 = 48 (LASIESTA SM, simulated camera motion, moved to the jitter tier; LASIESTA MC, moving camera, excluded).\n1. Recomputes each version with the CURRENT code on the corresponding rows of the same twin run (code/f1_worst_phase_site.py,\n   code/m3_validity_audit.py functions; no detector, no twin run).\n2. Checks v1.0 and v1.1 against the numbers recorded at commits b60195a56383 / 22da0795de09 (earlier internal drafts, on main) (data/results/*.json via `git show`).\n3. Locates every disagreement of the earlier domains (discordant scenes, LOSO violations, false acceptances).\nOutput: results/v10_v11_compare.json (data/results/ in the repo); feeds supplement Table S19",
     "op": {
       "d_min": 32,
       "K": 16,
       "eps": 0.2
     },
     "tags": {
-      "v1.0": "ress-v1.0",
-      "v1.1": "ress-v1.1"
+      "v1.0": "b60195a56383",
+      "v1.1": "22da0795de09"
     },
     "removed": {
       "v1.0->v1.1": [

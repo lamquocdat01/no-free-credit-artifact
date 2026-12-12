@@ -1,0 +1,11 @@
+{
+ "unit": "twin frame rows (event x variant x frame), c0_main, def_a256",
+ "n_rows": 38264,
+ "clamp_pixel_rule": 26606,
+ "aspect_gt10": 25289,
+ "clamp_and_aspect": 25289,
+ "clamp_not_aspect": 1317,
+ "aspect_not_clamp": 0,
+ "median_box_width_px_clamp_not_aspect": 30.0,
+ "median_box_width_px_all": 61.0
+}
