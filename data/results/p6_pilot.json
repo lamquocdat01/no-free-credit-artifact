@@ -1,0 +1,42 @@
+{
+  "scenes": {
+    "backdoor": {
+      "events_OP": 2,
+      "real_miss_worst_SUT2": 0,
+      "frames": 562,
+      "hit_rate_SUT2": 0.9537366548042705,
+      "hit_rate_SUT1": 0.9644128113879004
+    },
+    "blizzard": {
+      "events_OP": 3,
+      "real_miss_worst_SUT2": 1,
+      "frames": 1816,
+      "hit_rate_SUT2": 0.599669603524229,
+      "hit_rate_SUT1": 0.8320484581497798
+    },
+    "boats": {
+      "events_OP": 2,
+      "real_miss_worst_SUT2": 0,
+      "frames": 1160,
+      "hit_rate_SUT2": 0.8939655172413793,
+      "hit_rate_SUT1": 0.9206896551724137
+    },
+    "bungalows": {
+      "events_OP": 13,
+      "real_miss_worst_SUT2": 0,
+      "frames": 582,
+      "hit_rate_SUT2": 0.9742268041237113,
+      "hit_rate_SUT1": 0.9656357388316151
+    },
+    "busStation": {
+      "events_OP": 1,
+      "real_miss_worst_SUT2": 0,
+      "frames": 845,
+      "hit_rate_SUT2": 0.9822485207100592,
+      "hit_rate_SUT1": 0.9940828402366864
+    }
+  },
+  "OP_events": 21,
+  "OP_worst_misses_SUT2": 1,
+  "p_w_SUT2": 0.047619047619047616
+}

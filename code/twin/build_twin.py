@@ -410,7 +410,9 @@ def main():
         scenes = [s for s in scenes if (sel == "person_only") == ("vehicle" not in kinds[s[2]])]
         print(sel, len(scenes), "scenes", flush=True)
     man = dict(mode=mode, params=P, scenes=[list(s) for s in scenes], workers=workers,
-               detector=json.load(open(RESULTS / "a0_detector_guard.json"))["verified"],
+               detector=(json.load(open(RESULTS / "a0_detector_guard.json"))["verified"] if os.environ.get("P17_SUT", "SUT1") == "SUT1"
+                         else json.load(open(RESULTS / "p6_sut_registry.json"))["SUT2"]),   # P6: SUT2 via detector_guard
+
                vehicle_sprites=len(pd.read_csv(SPR / P["VEHICLE_SPRITES"] / "metadata.csv"))
                if (SPR / P["VEHICLE_SPRITES"] / "metadata.csv").exists() else None,
                person_sprites=len(pd.read_csv(SPR / P["PERSON_SPRITES"] / "metadata.csv")),

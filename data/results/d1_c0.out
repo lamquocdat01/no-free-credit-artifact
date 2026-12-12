@@ -1,0 +1,79 @@
+scenes 78
+results\twin_c0_main\frames_CDnet2014__blizzard.parquet cached
+results\twin_c0_main\frames_CDnet2014__skating.parquet cached
+results\twin_c0_main\frames_CDnet2014__snowFall.parquet cached
+results\twin_c0_main\frames_CDnet2014__wetSnow.parquet cached
+results\twin_c0_main\frames_CDnet2014__pedestrians.parquet cached
+results\twin_c0_main\frames_CDnet2014__boulevard.parquet cached
+results\twin_c0_main\frames_CDnet2014__traffic.parquet cached
+results\twin_c0_main\frames_CDnet2014__boats.parquet cached
+results\twin_c0_main\frames_CDnet2014__canoe.parquet cached
+results\twin_c0_main\frames_CDnet2014__fall.parquet cached
+results\twin_c0_main\frames_CDnet2014__fountain01.parquet cached
+results\twin_c0_main\frames_CDnet2014__fountain02.parquet cached
+results\twin_c0_main\frames_CDnet2014__overpass.parquet cached
+results\twin_c0_main\frames_CDnet2014__parking.parquet cached
+results\twin_c0_main\frames_CDnet2014__streetLight.parquet cached
+results\twin_c0_main\frames_CDnet2014__winterDriveway.parquet cached
+results\twin_c0_main\frames_CDnet2014__port_0_17fps.parquet cached
+results\twin_c0_main\frames_CDnet2014__tramCrossroad_1fps.parquet cached
+results\twin_c0_main\frames_CDnet2014__tunnelExit_0_35fps.parquet cached
+results\twin_c0_main\frames_CDnet2014__turnpike_0_5fps.parquet cached
+results\twin_c0_main\frames_CDnet2014__backdoor.parquet cached
+results\twin_c0_main\frames_CDnet2014__bungalows.parquet cached
+results\twin_c0_main\frames_CDnet2014__busStation.parquet cached
+results\twin_c0_main\frames_CDnet2014__copyMachine.parquet cached
+results\twin_c0_main\frames_CDnet2014__cubicle.parquet cached
+results\twin_c0_main\frames_CDnet2014__peopleInShade.parquet cached
+results\twin_c0_main\frames_CDnet2014__corridor.parquet cached
+results\twin_c0_main\frames_CDnet2014__library.parquet cached
+results\twin_c0_main\frames_CDnet2014__park.parquet cached
+results\twin_c0_main\frames_LASIESTA__I_BS_01.parquet cached
+results\twin_c0_main\frames_LASIESTA__I_BS_02.parquet cached
+results\twin_c0_main\frames_LASIESTA__I_CA_02.parquet cached
+results\twin_c0_main\frames_LASIESTA__I_IL_01.parquet 155 rows 218s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_IL_02.parquet 177 rows 201s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_CA_01.parquet 565 rows 665s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_MB_02.parquet 210 rows 207s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_MC_01.parquet 150 rows 155s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_MC_02.parquet 162 rows 164s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_MB_01.parquet 761 rows 791s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_OC_01.parquet 389 rows 365s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_OC_02.parquet 396 rows 381s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SI_02.parquet 184 rows 179s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SI_01.parquet 497 rows 484s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_01.parquet 503 rows 492s plate=longest_empty_run
+results\twin_c0_main\frames_CDnet2014__lakeSide.parquet 2385 rows 2286s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_02.parquet 317 rows 316s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_03.parquet 350 rows 350s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_04.parquet 494 rows 491s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_05.parquet 491 rows 491s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_06.parquet 510 rows 499s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_07.parquet 502 rows 493s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_08.parquet 507 rows 498s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_09.parquet 496 rows 493s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_10.parquet 490 rows 487s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_11.parquet 492 rows 484s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_CL_01.parquet 153 rows 150s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_CL_02.parquet 164 rows 159s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_MC_01.parquet 167 rows 166s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__I_SM_12.parquet 507 rows 491s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_MC_02.parquet 147 rows 147s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_RA_02.parquet 164 rows 159s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_01.parquet 149 rows 144s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_02.parquet 173 rows 170s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_03.parquet 212 rows 208s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_RA_01.parquet 576 rows 563s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_04.parquet 217 rows 214s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_05.parquet 166 rows 164s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_07.parquet 173 rows 166s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_06.parquet 279 rows 270s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_08.parquet 263 rows 255s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_10.parquet 210 rows 203s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_09.parquet 305 rows 293s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_11.parquet 250 rows 239s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SN_01.parquet 155 rows 151s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SM_12.parquet 247 rows 241s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SN_02.parquet 246 rows 247s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SU_01.parquet 218 rows 196s plate=longest_empty_run
+results\twin_c0_main\frames_LASIESTA__O_SU_02.parquet 242 rows 170s plate=longest_empty_run

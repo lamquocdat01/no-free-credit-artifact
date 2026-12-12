@@ -190,6 +190,13 @@ $\PP(\UCP(J,m)<\mu)\le\PP(\UCP(\Bin(m,\mu),m)<\mu)\le\delta$ by Clopper--Pearson
 Lemma~\ref{lem:c3} applied to the new camera and averaged over the population.
 \end{proof}
 
+\begin{remark}[dependence within a scene]
+The within-scene independence is not needed for the first claim: whatever the dependence, each indicator has marginal
+$\Bern(D_{S_s})$ given the scene, so $\PP(B_s=1\mid S_s)\ge\PP(\text{first event discordant}\mid S_s)=D_{S_s}$, and the
+coupling argument is unchanged. Independence is used only in the per-camera limit (Result~4c), where the number of
+events per scene enters.
+\end{remark}
+
 \begin{remark}[price and checks]
 The resolution is set by the number of scenes: with $J=0$, $\UCP\le10\%$ needs $m\ge\numPopScenesTen$ and
 $\UCP\le5\%$ needs $m\ge\numPopScenesFive$. \emph{Checks.} The tight case $D_S\in\{0,1\}$, $n_s=1$, $m=\numPopM$ (then

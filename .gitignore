@@ -6,3 +6,5 @@ __pycache__/
 *.blg
 *.out
 datasets/
+!data/results/*.log
+!data/results/*.out

@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+% Supplementary material for the IEEE TSE version (P6, 12-12-2026; from supplement_simpat.tex v1.2 + Section S8 for E5-E7).
+% numbers from numbers.tex and ../proofs_numbers.tex (all generated from results/*.json).
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Dat Lam Quoc}, pdftitle={Supplementary material (IEEE TSE submission)}}
+\input{numbers.tex}
+\input{../proofs_numbers.tex}
+\input{numbers_p6.tex}
+\newcommand{\OPs}{$\mathrm{OP}^\ast$}
+\newcommand{\OPc}{$\mathrm{OP}_{\mathrm{c}}$}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\UCP}{U}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\floatplacement{table}{H}
+
+\input{title_tse.tex}
+\title{Supplementary material for\\ ``\PaperTitle''}
+\author{Dat Lam Quoc\\ \small School of Business and Technology (FSB), FPT University, Ho Chi Minh City, Vietnam}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent Contents: S1 proofs of Results 1--4 with numerical checks; S2 units and event counts; S3 the full operating-point
+grid; S4 audit details and must-fail scenarios; S5 sensitivity analyses; S6 twin construction and asset licences;
+S7 choices made after results were available (exploratory phase); S8 the extension fixed in a hashed analysis plan (second system under test, challenged operating point, null-twin; experiments numbered E5--E7 after the exploratory experiments E1--E4); S9 all supplementary tables.
+All numbers are generated from the study's result files; Monte-Carlo checks use seed 42.
+
+% ------------------------------------------------------------------------------------------------------
+\section{Proofs of Results 1--4}\label{sec:proofs}
+Numbering in this section is local. Correspondence with the main text: Theorem~S1 proves Result~1, Theorem~S2
+proves Result~2, Lemma~S3 and Proposition~S9 prove Result~3, and Proposition~S7, Theorem~S6 and Proposition~S8
+prove Result~4(a), (b) and (c). The main text states the same results in words (Section~IV).
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+{\let\section\subsection
+\input{../proofs_body.tex}
+}
+
+% ------------------------------------------------------------------------------------------------------
+\section{Units and event counts}\label{sec:units}
+\paragraph{Unit.} Every rate is per \emph{event} (a maximal run of frames containing the ground-truth object whose
+largest instance has at least 256 pixels; events shorter than $d_{\min}$ frames are dropped). Each event has three twin
+renderings (sprite variants); the twin catches the event at a sampling phase if at least two variants catch it. Under a
+uniform phase the discordance probability of an event is $x_i=|R'_i\setminus R_i|/K$; the certificates use the
+integer worst-phase count $W_i=\mathbf 1\{R'_i\setminus R_i\ne\emptyset\}\ge x_i$ (remark on the event unit in Section~\ref{sec:proofs}), and the phase-averaged count is reported in parentheses. Table~\ref{tab:rules} shows that the variant
+rule (1, 2 or 3 of 3) does not change any static-domain count. Table~\ref{tab:waterfall} reconciles the event counts
+of the initial twin run with the analysed set.
+
+
+% ------------------------------------------------------------------------------------------------------
+\section{Full operating-point grid}
+Table~\ref{tab:grid} lists all \nGridPts{} operating points at $\varepsilon=20\%$. The twin route certifies a camera with
+no real event when $q_{\mathrm{U}}+\UCP_{\mathrm{pop}}\le\varepsilon$ with $\delta$ split in half, $\UCP_{\mathrm{pop}}$
+computed without the camera. ``As built'' uses the twin's own miss rate bounded from three runs per event; ``converged''
+treats $q$ as known. Direct certification needs $n_{\mathrm{dir}}$ events at 80\% power.
+
+\section{Audit details}
+Table~\ref{tab:loso} lists the scenes whose discordance exceeds the leave-one-scene-out bound. Table~\ref{tab:mf1} gives
+must-fail scenario 1 (temporal) and Tables~\ref{tab:nightOP} and~\ref{tab:leakOP} must-fail scenario 2 (night scenes
+leaked into the calibration set), including the per-camera out-of-domain pass-through; Table~\ref{tab:ood} judges
+the camera-jitter and night cameras with a bound from the static scenes under the worst-phase convention. The static
+domain is defined by the category labels of the datasets (CDnet without \emph{PTZ}, \emph{cameraJitter},
+\emph{nightVideos} and \emph{turbulence}; LASIESTA without SM and MC); this definition was fixed after the initial
+version of this study, and Table~\ref{tab:v10v11} compares the static domain of the three versions. The camera-jitter
+tier holds the CDnet \emph{cameraJitter} scenes and the LASIESTA scenes with simulated camera motion (SM); its only
+discordant events and its only false acceptance are in \emph{traffic}, a CDnet scene with real shake. No static scene has 59 or more
+qualifying events, so the ``truth'' of a camera is its own finite event pool (exact over phases).
+
+\section{Sensitivity}
+\begingroup\sloppy
+Table~\ref{tab:iw} compares the synthetic-versus-real classifier on all target sets (medians \nIWtemporal,
+\nIWgeometry, \nIWappearance) and on CDnet targets only (\nIWtemporalCD, \nIWgeometryCD, \nIWappearanceCD).
+Table~\ref{tab:aspect} gives twin and real hit rates on the same frames by sprite aspect error; the within-event paired
+difference on clamped frames is \nClampExtraDrop{} points over \nClampPairs{} event--variant pairs.
+Table~\ref{tab:c5a} checks that the twin miss rate does not fall when events are shortened, and Table~\ref{tab:c2emp} runs
+the two-tier procedure of Result~2 with every simulator. Three numbers of the main text have no table: the share of twin
+frames with a width clamp (\nClampShare, file \texttt{e0\_geometry\_sensitivity.json}), the night held-out median
+discordance (\nNightHeldD{} on \nNightHeldN{} events, \texttt{twin\_tiers.json}) and the event count under the original
+definition (\nOrigN, \texttt{twin\_discordance\_c0\_main\_main48.json}); all are in the artifact. The clamp share and Table~\ref{tab:aspect} count twin frame rows (event $\times$ variant $\times$ frame,
+stopped early at 48 covered residues), not the field foreground frames of the main text.\par\endgroup
+
+\section{Twin construction and licences}\label{sec:twin}
+\paragraph{Construction.} Per scene, the background plate is the per-pixel median of up to 60 frames without ground-truth
+foreground (longest empty run preferred). Per event and variant (seeds 42, 43, 44): the real object (ground-truth mask,
+dilated 3 px) is replaced by the plate; the sprite height equals the ground-truth box height, its width is the sprite
+aspect times the height clamped to $\pm10\%$ of the box width, bottom-centred on the box; brightness gain is the frame
+luminance over a reference (clipped to $[0.35,1.2]$) with a 5\% blend of the frame mean colour; a soft elliptical shadow
+and a 2-px feather are applied. Person sprites follow a four-frame walking cycle, mirrored to the motion direction;
+vehicle sprites are chosen by aspect ratio. The detector is run on every twin frame until the hit residues cover all 48
+classes modulo 48 (exact early stop for every $K$ dividing 48).
+\paragraph{Licences.} Vehicle sprites were cut from Virtual KITTI~2 (Cabon et al., 2020; CC BY-NC-SA 3.0) and are not
+redistributed; the extraction script is provided. Person sprites are generated with MPFB~2 from its CC0 bundled assets.
+No frame of CDnet~2014 or LASIESTA is reproduced in the paper or this supplement, because no reuse terms for figures
+could be recorded; the illustration of sprites uses CC0 assets on a neutral background.
+
+\section{Choices made after results were available (exploratory phase)}\label{sec:posthoc}
+The operating point \OPs, the audit design and the night criterion were fixed before the static-domain twin results.
+Six choices of the exploratory phase were made after results were available and are disclosed: (i) the primary event
+definition (largest object at least 256 pixels) was adopted after the initial twin run, with the original definition kept as
+a co-reported sensitivity; (ii) the list of LASIESTA calibration scenes was rebuilt (from 20 to 48 sequences) after
+correcting the frame order of that dataset, before the twin was built; (iii) the two held-out turbulence scenes were not
+run; (iv) the CDnet \emph{cameraJitter} scenes and (v) the LASIESTA SM and MC scenes were removed from the static domain
+after static-domain results were available; (vi) a post-hoc operating point $(d_{\min},K)=(16,16)$ was examined after
+inspecting the data and is not used. These choices are dated in internal project records but were not publicly
+registered. Everything in Section~S8 was fixed in a hashed analysis plan (git tag \texttt{prereg-17-p6}) before it was run; the tag has
+no independent timestamp.
+
+\section{Extension fixed in a hashed analysis plan (E5--E7)}\label{sec:p6}
+\paragraph{Registration.} \texttt{prereg/PREREG\_17\_P6.md}, SHA-256 prefix \nPsixPreregHash, written before any output of
+the second system under test (SUT2, yolo26n-seg) or of the null-twin existed; it records that all SUT1 results were known
+when it was written. No amendment was needed.
+\paragraph{Validation.} The extension pipeline, fed with the stored SUT1 detections, reproduced the SUT1 field outcomes on all
+\nPsixRealFrames{} foreground frames of the static-domain events (\nPsixValidMismatch{} mismatches) and every SUT1 number at
+\OPs.
+\paragraph{Grid.} The main text (grid table) lists every cell of the grid of the plan for both systems; the selection
+rule picks \OPc{} as the first cell with $N\ge30$ and a worst-phase field miss rate above 5\% for at least one SUT.
+\paragraph{Null-twin.} Per foreground frame: the field frame with the dilated ground-truth mask (and shadow) replaced by the
+plate, then the real object pixels inside the undilated mask pasted back; one deterministic variant; both SUTs on the same
+frame; the same exact early stop at 48 residues (once both SUTs cover all residues). Results per SUT are given in the main
+text (Section~VI-C), with a post-hoc equivalence view (90\% intervals of $\Delta$: SUT1 \nPsixNullOneOpsTost{} and
+\nPsixNullOneOpcTost, SUT2 \nPsixNullTwoOpsTost{} and \nPsixNullTwoOpcTost{} percentage points at \OPs{} and \OPc); sensitivity at $K=1$ over all events: $D_{\mathrm{null}}=\nPsixNullOneKoneD$ (SUT1) and
+\nPsixNullTwoKoneD{} (SUT2) over \nPsixNullOneKoneN{} events.
+\paragraph{Compute.} Wall time with 3 CPU workers (i7-1185G7): SUT2 field side \nPsixWallReal{} h, SUT2 twins
+\nPsixWallTwin{} h, null-twin (both SUTs) \nPsixWallNull{} h.
+
+\section{Supplementary tables}
+\input{supp_tables.tex}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs_tse}
+
+\end{document}

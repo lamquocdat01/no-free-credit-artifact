@@ -1,0 +1,16 @@
+% TSE abstract (P6, revised after the internal R2 review): one paragraph, <= 250 words, no math, no citations; checked by tools/check_front_tse.py.
+Simulation-based testing is widely assumed to reduce the field testing needed to accept deep-learning perception
+components. We examine this assumption for the zero-failure acceptance test, which requires a fixed number of
+failure-free field demands, \nNzero{} for 95\% confidence that at most 5\% fail. We show, with standard testing theory,
+that without a measured simulator-field link, independent simulation-based tests cannot shorten the test; relaxing the
+error level buys an exactly computable number of field tests; and a synthetic twin paired with each field event bounds
+the field failure probability by the twin failure probability plus their discordance, which transfers to untested units
+as a fleet-average guarantee priced in calibration scenes. We audit this in a case study: two object detectors of one
+family on \nMainScenes{} public fixed-camera scenes, at a demonstrator target of 20\%. The twin as built replaces no
+field test for the median camera; a converged twin could replace at most the \nSavedOP{}-event plan per camera, an upper
+bound because the twin uses the camera's own field events. In an extension fixed in a hashed analysis plan, a challenged
+operating point raises field misses to \nPsixTwoOpcPwPct; the twin then disagrees with the field in \nPsixOneOpcJ{} and
+\nPsixTwoOpcJ{} of \nMainScenes{} scenes, and the transfer claim is withdrawn. The audit also reports a false
+acceptance, a narrow null-twin check of the test oracle, a domain fixed after exploratory analysis, and two failure
+modes, night and camera jitter. Simulation-based tests count as field tests only after their discordance has been
+measured across scenes.

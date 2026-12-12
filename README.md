@@ -1,15 +1,17 @@
 # No Free Credit — research artifact
 
-**Manuscript version: SIMPAT** (12-10-2026). Artifact for the manuscript *"No Free Credit: How Much Simulation Evidence
-Can Replace Field Events in Zero-Failure Acceptance Testing of a Perception System"* (Dat Lam Quoc), prepared for
-Simulation Modelling Practice and Theory: `manuscript/main_simpat.tex`, `manuscript/supplement_simpat.tex`. The
-repository name and the data tag `ress-v1.2` predate the choice of journal; the data, code and every number are those of
-tag `ress-v1.2` (commit 890465bd9267). The earlier, unsubmitted RESS-formatted version (`main_ress.tex`) is kept for
-reference and prints the same numbers.
+**Manuscript version: IEEE TSE** (12-12-2026). Artifact for the manuscript *"How Many Field Tests Can Simulation-Based
+Testing Replace? Finite-Sample Limits for Zero-Failure Acceptance Testing of Deep-Learning Perception"* (Dat Lam Quoc),
+prepared for IEEE Transactions on Software Engineering: `manuscript/main_tse.tex`, `manuscript/supplement_tse.tex`
+(build: `bash manuscript/build_tse.sh`). Release tag: `tse-v1.0`. The repository name predates the choice of journal.
+The numbers of the v1.2 study are those of tag `ress-v1.2` (commit 890465bd9267); the pre-registered extension E5–E7
+(second system under test, challenged operating point, null-twin) was registered at tag `prereg-17-p6`
+(`prereg/PREREG_17_P6.md`, SHA-256 `e56a1cc07dca60d6e51950a4b35c6a498093b277923f51eb8cd60b09b5a34626`) before any of its
+detector runs. Earlier formatted versions (`main_simpat.tex`, `main_ress.tex`) are kept for reference.
 
 The artifact reproduces every number, table and figure of the manuscript from the result tables in `data/results/`.
-The detector is **frozen — no training is performed anywhere in this study**; all results come from a fixed pre-trained
-detector applied to public video benchmarks and to synthetic twins of their events.
+The detectors are **frozen — no training is performed anywhere in this study**; all results come from fixed pre-trained
+detectors applied to public video benchmarks and to synthetic twins of their events.
 
 ## Layout
 
@@ -52,6 +54,26 @@ python tools/make_v10_compare.py    # -> data/results/v10_v11_compare.json (Tabl
 | Twin fidelity | `e0_geometry_sensitivity.json`, `twin_discordance_c0_main.json` | `make_main_tables.py` |
 | Supplementary tables | all of the above + `e0_event_waterfall.json`, `iw_ablation_v2.json`, `c5a_monotone.json` | `make_supp_tables.py` |
 
+## Pre-registered extension E5–E7 (TSE version)
+
+| Path | Content |
+|---|---|
+| `prereg/PREREG_17_P6.md`, `prereg/PREREG_17_P6.sha256` | pre-registration (grid, selection rule for the challenged point, null-twin PASS criterion, reversal rule) |
+| `data/results/p6_sut_registry.json` | the two systems under test: SUT1 `yolo26s-seg.pt` (SHA-256 `3da1d83e…37a4`), SUT2 `yolo26n-seg.pt` (SHA-256 `361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f`, 6,719,965 bytes, Ultralytics assets release v8.4.0) |
+| `code/p6/` | `p6_real.py` (field side per SUT), `p6_null.py` (null-twin, both SUTs), `p6_analyse.py` (E5–E7), `p6_common.py` |
+| `data/results/p6/real_sut2/`, `real_sut1dump/`, `null/`, `data/results/twin_p6_sut2/` | per-scene per-frame hit tables |
+| `data/results/p6_e5_e7.json` | every E5–E7 number (grid, OP*, OP_c, exchange rates, null-twin, reversal check) |
+| `tools/make_numbers_p6.py` | `manuscript/numbers_p6.tex` and tables `tab_p6_*.tex` from `p6_e5_e7.json` (`--check` compares) |
+| `tools/check_numbers.py`, `tools/check_front_tse.py`, `tools/verify_refs.py` | number, front-matter and reference checks for the TSE version |
+
+```bash
+python code/p6/p6_analyse.py          # -> data/results/p6_e5_e7.json (minutes; B = 1000 bootstrap, 5 x 100,000 MC)
+python tools/make_numbers_p6.py --check
+```
+
+Re-running the detector side (hours): `python tools/p6_run.py real_sut2 twin_sut2 null` (3 workers, RAM watchdog;
+SUT selected by the environment variable `P17_SUT`, checked by `code/detector_guard.py` against the registry).
+
 ## Re-running the pipeline from raw data (optional, hours)
 
 The raw inputs are **not redistributed**: CDnet 2014, LASIESTA and BMC frames and ground truth (obtain them from their
@@ -77,10 +99,15 @@ Set `THS_DATASETS` to the folder that holds the datasets (default `./datasets`).
 
 ## Citation
 
-See `CITATION.cff`. Release: tag `ress-v1.2` (data + code); the manuscript sources are added in the next commit
-and cite the tagged commit hash (`data/results/repo_release.json`).
+See `CITATION.cff`. Release for the TSE version: tag `tse-v1.0`. The v1.2 data tag `ress-v1.2` is cited in
+`data/results/repo_release.json`.
 
 ## Versions
+
+* `tse-v1.0` (2026-12-12) — **IEEE TSE version.** Adds the pre-registered E5–E7 extension (tag `prereg-17-p6`) and the
+  TSE manuscript. The v1.2 data and numbers are unchanged.
+* `prereg-17-p6` (2026-12-12) — pre-registration of E5–E7, committed before any SUT2 or null-twin run.
+* `simpat-v1.0-submitted` (2026-10-16) — SIMPAT version (returned without review for scope, 2026-12-09).
 
 * `ress-v1.2` (2026-09-30) — **label-based static domain.** The static domain is every CDnet 2014 calibration scene
   outside the categories `PTZ`, `cameraJitter`, `nightVideos` and `turbulence`, and every LASIESTA calibration scene

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -58,8 +59,37 @@ def verify_weights(path: Path = WEIGHTS) -> dict:
     return dict(path=str(path), sha256=got, size_bytes=path.stat().st_size, model=MODEL_NAME)
 
 
+# ---- P6 (12-12-2026): second system under test -------------------------------------------------------
+# SUT2 = yolo26n-seg (same family, smaller), registered with its sha256 in results/p6_sut_registry.json.
+# Selection is explicit: environment variable P17_SUT in {"SUT1", "SUT2"} (default SUT1, i.e. v1.2 unchanged).
+# The SUT2 file is checked against the registry the same way; there is still no fallback.
+def sut_name() -> str:
+    s = os.environ.get("P17_SUT", "SUT1")
+    if s not in ("SUT1", "SUT2"):
+        raise DetectorGuardError(f"P17_SUT must be SUT1 or SUT2, got {s!r}")
+    return s
+
+
+def verify_sut2() -> dict:
+    reg = json.load(open(RESULTS / "p6_sut_registry.json", encoding="utf-8"))["SUT2"]
+    path = Path(__file__).resolve().parents[1] / reg["file"]
+    if not path.is_file():
+        raise DetectorGuardError(f"SUT2 weights missing: {path} (no fallback allowed)")
+    got = sha256_file(path)
+    if got != reg["sha256"]:
+        raise DetectorGuardError(f"sha256 mismatch for {path}: got {got}, expected {reg['sha256']}")
+    return dict(path=str(path), sha256=got, size_bytes=path.stat().st_size, model=reg["model"])
+
+
 def load_detector(path: Path = WEIGHTS):
-    """Return an ultralytics.YOLO model for the verified weights. Raises on any doubt."""
+    """Return an ultralytics.YOLO model for the verified weights of the selected SUT. Raises on any doubt."""
+    if sut_name() == "SUT2":
+        rec = verify_sut2()
+        from ultralytics import YOLO
+        model = YOLO(rec["path"])
+        if "yolo26n-seg" not in Path(str(getattr(model, "ckpt_path", "") or rec["path"])).name or model.task != "segment":
+            raise DetectorGuardError("loaded SUT2 checkpoint is not yolo26n-seg (segment)")
+        return model
     rec = verify_weights(path)
     from ultralytics import YOLO  # imported only after the guard passes
     model = YOLO(rec["path"])

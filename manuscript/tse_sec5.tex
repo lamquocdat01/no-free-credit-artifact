@@ -1,0 +1,100 @@
+% TSE Sections 7-9 (P6 S2): discussion, threats to validity, conclusion.
+\section{Discussion}\label{sec:discussion}
+
+\emph{Implications for simulation-based acceptance testing.} The common working assumption that simulation-based tests
+reduce field testing holds for mean performance but has no free counterpart in zero-failure acceptance (Result~1). What
+simulation can buy is bounded by a measured sim-to-field link: the paired discordance, priced in calibration scenes
+(Result~4). The arithmetic is standard; what the paper adds is the accounting in field tests and an audit of it on real
+data. For a test engineer this turns the question ``is the simulator good enough?'' into a checkable quantity: count
+the discordant scenes $J$ among $m$ calibration scenes and read off $\UCP(J,m)$.
+
+\emph{What changed with a second SUT and a challenged point.} The exploratory phase could not show the certificate under
+stress, because SUT1 rarely fails at \OPs. With a weaker SUT and a challenged point fixed in the analysis plan, the field
+miss rate crosses 5\%, the twin becomes discordant on a few events in \nPsixOneOpcJ{} and \nPsixTwoOpcJ{} scenes, and the
+population bound crosses the domain threshold. At the domain level this is the behaviour a test engineer wants: when the
+simulator no longer agrees with the field, the procedure falls back to field testing. At the camera level it is not
+enough: SUT2 at \OPs{} shows a false acceptance while the domain rule holds, and one contaminated night scene in the
+calibration set is tolerated. It also shows the cost of
+assurance: the transfer claim survives only while the discordant scenes are rare, and every discordant scene costs about
+three percentage points of the bound at \nMainScenes{} scenes.
+
+\emph{A narrow window.} Simulation pays in field tests only when direct acceptance is expensive, that is, when the field
+miss rate is not far below $\varepsilon$; there the twin must also be accurate, and discordances make the transfer bound
+grow. When the miss rate is low, $n_0$ is small and there is little to save. Over the full grid of the exploratory phase
+(supplement, Section~S3) direct acceptance needs \nNzeroTwenty{} events at \OPs{} and hundreds at points with $\hat p$
+above $10\%$, while close to $\varepsilon$ the twin route saves nothing.
+
+\emph{Practical guidance.} (i) Compute $n_0$ at the target $(\varepsilon,\delta)$ and estimate the field miss rate; if it
+is far below $\varepsilon$, the direct test is already short. (ii) If a twin is built, declare its domain before calibration
+and calibrate discordance on as many scenes of that domain as possible; the number of scenes sets the resolution.
+(iii) Validate the twin path with a null-twin before trusting its discordance, with an equivalence margin fixed in
+advance. (iv) Run each new camera's twin long enough
+to bound its own miss rate; three runs per event are not enough. (v) Do not use the transfer certificate for a camera whose
+conditions differ from the calibration domain (night, a shaking mount).
+
+% =====================================================================================================
+\section{Threats to validity}\label{sec:threats}
+
+\emph{Construct validity.} A failure is an event-level miss of a frozen detector under a fixed hit rule (cover $\ge0.5$ or
+IoU $\ge0.3$ against the largest ground-truth object, any class). The rule is class-agnostic, so a box of the wrong class
+counts as a hit, and the ground truth was made for change detection, not for object detection; we did not audit label
+quality. Linking a miss to a system hazard needs a hazard analysis of the application. The discordance $D$ is one-sided:
+it counts field misses the twin catches, not twin misses the field catches (\nPsixOneOpsRev{} events for SUT1 at \OPs), so a
+pessimistic twin has a low $D$ by construction. The event definition (largest object at least 256 pixels) was adopted after the initial twin run; keeping
+every ground-truth event leaves \OPs{} almost unchanged (\nOrigN{} events, \nOrigOPDw{} discordant). Worst-phase counts make
+the certificate valid for any fixed deployment phase; phase-averaged rates are reported as a sensitivity. The twin needs
+the annotated trajectory of each field event, so it cannot replace the field events it is paired with; a twin of a new
+camera built without them (trajectories from other scenes or a motion model) was not built, and every saving for a new
+camera is an upper bound under the assumption that the calibrated discordance carries over. This is the main limitation
+of the study and requires a new experiment.
+
+\emph{Internal validity.} Detector, hit rule, sprite seeds and twin parameters were fixed before the static-domain twin
+results; the static domain itself (dataset labels) and the event definition were fixed after earlier results and are
+disclosed (supplement, Section~S7). The extension (second SUT, challenged point, null-twin) was fixed in an analysis plan and hashed
+before it was run, with all SUT1 results known and without an independent timestamp; the extension pipeline reproduced
+every SUT1 number before any SUT2 number was used. Several operating points, grid cells, tiers and domain versions were
+inspected and every bound is reported at $\delta=5\%$ without a multiplicity correction. The three sprite variants of an
+event share background and trajectory; they give one majority outcome per event, but the twin as built counts them as
+separate runs. The two SUTs share the sprites, seeds
+and plates; only the detector differs. Sprite width is clamped on \nClampShare{} of twin frames, which inflates $q$, not
+$D$ (\nClampExtraDrop{} points).
+
+\emph{External validity.} Two detectors of one family, run on CPU with one confidence threshold, and two public
+background-subtraction benchmarks with fixed cameras are a narrow sample of perception components and deployments; the
+results are a case study of fixed-camera object detection, not of deep-learning perception in general. Benchmark scenes
+were curated for background-subtraction difficulty and are not a random sample of installations, so the exchangeability
+of a new camera with the calibration scenes is assumed, not tested; several LASIESTA sequences share a set-up. No
+simulation-based testing environment used in the SE literature (a driving simulator with a physical counterpart) was
+studied, and no alternative procedure (pooling, a simulation-based prior, prediction-powered inference) was run as a
+baseline; both need new experiments. The theorems hold for any SUT and simulator; the measured exchange rate does not transfer
+without new calibration. The twin assumes a static background and has two named failure modes (night, camera jitter);
+pan-tilt-zoom and moving cameras were excluded.
+
+\emph{Conclusion validity.} The population bound needs independent scenes, not independent events; the fleet bound assumes
+independent events within a scene and becomes optimistic under positive dependence. At the site level the transfer claim
+is withdrawn (\nSiteSm{} sites). No static scene holds 59 or more qualifying events, so a camera's ``truth'' is its own
+finite event pool of \nMainN{}/\nMainScenes{} events on average, which limits both the per-camera false-acceptance
+diagnostic and the savings at $\varepsilon=20\%$; at $\varepsilon=5\%$ the procedure cannot accept any camera with
+\nMainScenes{} scenes. Bootstrap intervals resample scenes ($B=1000$, five seeds). Inference runs on CPU with a fixed
+software version (artifact); we did not measure run-to-run nondeterminism.
+
+The challenged point and the second SUT test the procedure under more failures, not under a new domain. The null-twin checks the compositing path (plate, removal, ring),
+not the rendered object; a null-twin pass does not show that sprites look like real objects, only that the twin path
+itself does not change the outcome. The SUT2 null-twin pass at \OPc{} is narrow: it holds by the widest-interval rule of the plan,
+while \nPsixNullTwoOpcSeedsExcl{} of 5 bootstrap seeds alone would have failed it, and the post-hoc equivalence view does not
+show equivalence within two points for SUT2; we report the plan's verdict with these caveats and did not change the twin.
+
+% =====================================================================================================
+\section{Conclusion}\label{sec:conclusion}
+Simulation-based testing is often assumed to reduce field testing. For zero-failure acceptance of a deep-learning
+perception component, this assumption fails without a measured link between simulator and field: independent simulation
+buys no field test, a relaxed error level buys an exactly computable number, and a paired twin buys field tests only
+through a discordance calibrated across scenes, whose price is the number of scenes. In a case study on \nMainScenes{} public
+fixed-camera scenes with two detectors of one family, at a demonstrator target of 20\%, the twin as built replaces no field
+test for the median camera. Under a challenged operating point fixed in an analysis plan, the twin's discordance becomes
+visible for both detectors and the domain-level transfer claim is withdrawn; at the camera level the guarantee is a fleet
+average, and one camera is falsely accepted while the domain rule holds. The twin path passes the plan's null-twin
+criterion for both detectors, with equivalence within two points shown only for the first, and night and camera jitter
+remain two named modes of out-of-domain pass-through. The discordance $D$ is a decision-specific measure of simulator validity, and the number of
+discordance-free calibration scenes is the evidence an acceptance decision needs before it may count simulation-based
+tests as field tests.

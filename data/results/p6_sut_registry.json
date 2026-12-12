@@ -1,0 +1,7 @@
+{
+ "doc": "P6 (12-12-2026): systems under test. SUT1 = the detector of v1.2 (unchanged). SUT2 = yolo26n-seg, same family, smaller. Both weights are the official Ultralytics assets release v8.4.0 files (https://github.com/ultralytics/assets/releases/download/v8.4.0/<name>.pt); the SUT1 file downloaded on 12-12-2026 has the same sha256 as the v1.2 copy.",
+ "SUT1": {"model": "yolo26s-seg", "file": "assets/models/yolo26s-seg.pt", "sha256": "3da1d83e31caec96f9300eb4064f4f62882c133c7c264d63dfe61a7c197837a4", "size_bytes": 23467933},
+ "SUT2": {"model": "yolo26n-seg", "file": "assets/models/yolo26n-seg.pt", "sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f", "size_bytes": 6719965,
+          "source": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt", "downloaded": "2026-12-12"},
+ "predict_kwargs": {"conf": 0.25, "iou": 0.7, "imgsz": 640, "device": "cpu"}
+}

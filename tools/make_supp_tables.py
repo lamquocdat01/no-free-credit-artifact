@@ -65,8 +65,8 @@ def main():
                          F(s["D_old_variant_mean"]["num"]), P(s["D_worst_phase"]["U_fleet"], 2), f"{s['J']['num']}/{s['J']['den']}",
                          P(s["J"]["U_pop"], 2)))
     out.append(tab("tab:rules", "Sprite-variant rule (twin catches if $\\ge r$ of 3 variants catch) at OP$^\\ast$: worst-phase "
-                   "discordant events; phase-averaged count under the rule (exp.) and averaged over the three variants (var.\\ mean, "
-                   "the parenthesised count of the main text); bounds.", "llrrrrrrr",
+                   "discordant events; phase-averaged count under the rule (exp.) and averaged over the three variants (var.\\ mean); "
+                   "bounds.", "llrrrrrrr",
                    ["tier", "$r$", "$N$", "disc.", "exp.", "var.\\ mean", "$U(X,N)$", "$J/m$", "$U(J,m)$"], rows))
     ex = J("exchange_rate_v2.json")["grid"]
     rows = [(r["d_min"], r["K"], P(r["p_main"], 2), r["n_direct"] if r["n_direct"] is not None else "--",
@@ -83,7 +83,7 @@ def main():
         rows = [(t["video"], t["n"], P(t["p_s"]), P(t["p_detector"]), P(t["p_temporal"]), P(t["q_s"]), P(t["D_s"]),
                  t["worst_phase_discordant"], "yes" if m2[key]["night_with_main_only_calibration"][t["video"]]["false_cert"] else "no")
                 for t in m2[key]["night_table"]]
-        out.append(tab(f"tab:night{'OP' if key == 'OP*' else 'CH'}", f"Night scenes at {lab}: real miss rate split into detector "
+        out.append(tab(f"tab:night{'OP' if key == 'OP*' else 'CH'}", f"Night scenes at {lab} (phase-averaged convention; the worst-phase version is Table~\\ref{{tab:ood}}): real miss rate split into detector "
                        "and temporal misses, twin miss rate, discordance, and whether the camera is falsely certified when "
                        "judged with a bound from the static scenes only.", "lrrrrrrrr",
                        ["scene", "$n$", "$p_s$", "detector", "temporal", "$q_s$", "$D_s$", "disc.", "false cert."], rows))
@@ -116,7 +116,7 @@ def main():
     rows = []
     for lab, key in (("temporal", "a_temporal|logistic"), ("geometry", "b_geometry|logistic"), ("appearance only", "e_appearance_only|logistic")):
         rows.append((lab, F(iw["summary_all_targets"][key]["auc_median"]), F(iw["summary_cdnet_targets"][key]["auc_median"])))
-    out.append(tab("tab:iw", "Synthetic-vs-real classifier (logistic), median AUC over target sets: all targets (main text) "
+    out.append(tab("tab:iw", "Synthetic-vs-real classifier (logistic), median AUC over target sets: all targets "
                    "and CDnet targets only.", "lrr", ["features", "all targets", "CDnet targets"], rows))
     geo = J("e0_geometry_sensitivity.json")["frame_level"]
     rows = [(k.split("/")[0], k.split("/")[1].replace("%", "\\%").replace("<=", "$\\le$").replace(">", "$>$"), v["n"],
@@ -130,7 +130,7 @@ def main():
             q = c5[d][K]["q_by_x"]
             rows.append((d.replace("d_min", ""), K[1:], *(P(q[x], 2) for x in ("0.0", "0.1", "0.25", "0.5")),
                          "yes" if c5[d][K]["per_event_q_monotone"] else "no"))
-    out.append(tab("tab:c5a", "C5a: twin miss rate when every event is shortened by $x$.", "rrrrrrr",
+    out.append(tab("tab:c5a", "Monotonicity check: twin miss rate when every event is shortened by $x$.", "rrrrrrr",
                    ["$d_{\\min}$", "$K$", "$x=0$", "10\\%", "25\\%", "50\\%", "per event monotone"], rows))
     ce = J("c2_empirical.json")["results"]
     rows = []
@@ -142,7 +142,7 @@ def main():
             rows.append((lab, sim, pr["N_sim"], P(pr["P_sim_pass"]),
                          "/".join(F(b[d]["realised_credit_events"], 1) for d in ("0.075", "0.1", "0.15", "0.2")),
                          "/".join(P(b[d]["false_cert_at_p_eq_eps"]) for d in ("0.075", "0.1", "0.15", "0.2"))))
-    out.append(r"\begingroup\footnotesize" + "\n" + tab("tab:c2emp", "Empirical C2: two-tier procedure with each simulator "
+    out.append(r"\begingroup\footnotesize" + "\n" + tab("tab:c2emp", "Result 2 in practice: two-tier procedure with each simulator "
                "(100{,}000 runs), $\\delta'=7.5/10/15/20\\%$.", "llrrll",
                ["point", "simulator", "$N_{\\mathrm{sim}}$", "pass", "credit (events)", "false cert.\\ at $p=\\varepsilon$"], rows, small=False)
                + r"\endgroup")
@@ -165,7 +165,8 @@ def main():
         rows.append((lab, P(x["p_main_worst"]), x["n_direct"], x["cameras_accepted"], F(x["saved_median"], 0),
                      x["false_accept"], F(x["n_twin_needed_median"], 0)))
     out.append(tab("tab:worstx", f"Exchange rate under the worst-phase convention ({wp['OP*']['exchange_main']['m']} static cameras; "
-                   "twin run to convergence).",
+                   "twin run to convergence; the phase-averaged count of the main text is 46). Twin runs: median number of twin runs a "
+                   "camera needs to bound its own twin miss rate (twin as built).",
                    "lrrrrrr", ["point", "$\\hat p$ worst", "$n_{\\mathrm{dir}}$", "accepted", "saved", "false acc.", "twin runs"], rows))
     rows = []
     for pt, lab in (("OP*", "OP$^\\ast$"),):

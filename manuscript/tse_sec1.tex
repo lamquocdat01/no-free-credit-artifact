@@ -1,0 +1,172 @@
+% TSE Sections 1-2 (P6 S2, 12-12-2026): acceptance testing of ML components; SE related work. Numbers via numbers.tex
+% and numbers_p6.tex (generated from results/*.json).
+\section{Introduction}\label{sec:intro}
+
+\IEEEPARstart{M}{achine-learning} components are accepted into service on the strength of test evidence. For a learned
+perception component, such as an object detector that a monitoring or driving system relies on, the decisive evidence
+is often an \emph{operational acceptance test}: the component is exercised on demands drawn from its operational profile,
+and it is accepted if it fails rarely enough~\cite{guerriero2021operation,li2019boosting,guerriero2024deepsample}. When
+the requirement is a small failure probability and the test is required to show no failure at all, the test is a
+\emph{zero-failure} (success-run) test~\cite{hanley1983,meeker2017}. If each demand fails independently with probability
+$p$, a component with $p>\varepsilon$ passes $n$ demands with probability at most $(1-\varepsilon)^n$, so passing
+$n_0(\varepsilon,\delta)=\lceil\ln\delta/\ln(1-\varepsilon)\rceil$ demands without failure demonstrates $p\le\varepsilon$
+at confidence $1-\delta$: \nNzero{} demands at $\varepsilon=\delta=5\%$. Software engineering has long known the
+limits of such failure-free evidence~\cite{miller1992nofailures,butler1993infeasibility,musa1993profiles}. Field demands are slow to collect and every
+new installation is a new unit under test; for road vehicles the field exposure needed to show rare-failure
+reliability is prohibitive~\cite{kalra2016}.
+
+Simulation-based testing is the obvious remedy, and software-engineering research uses it heavily for deep-learning
+systems: simulators and synthetic inputs generate test cases for driving and perception
+components~\cite{attaoui2025gan,gao2026drivence,amini2024translators,baresi2025diffusion}, digital twins and ``digital
+siblings'' stand in for the physical system~\cite{stocco2023mindgap,biagiola2024siblings}, and the gap between virtual
+and physical testing has been measured~\cite{stocco2023mindgap,stocco2023modelsystem,lambertenghi2025realitygap}. A
+working assumption behind much of this work is that \emph{simulation-based tests reduce the number of field tests needed}:
+it motivates asking when physical tests may be dropped~\cite{stocco2023mindgap} and proposing simulation as an
+alternative to driving exposure~\cite{kalra2016}.
+For mean performance this is true and quantifiable: control variates and prediction-powered inference combine many
+simulated or predicted outcomes with few real ones~\cite{luo2025sim2val,badithela2025suresim,angelopoulos2023ppi}. It is
+not established for the regime that safety acceptance needs. Statistical treatments of scenario-based testing rely on
+normal approximations that their authors expect to break down when failures are rare~\cite{zhao2025statfoundation}, and
+conservative Bayesian arguments reduce failure-free field exposure through prior evidence, not through a measured link
+between simulator and field~\cite{zhao2020operational,salako2023unnecessity}. The open question is quantitative:
+\emph{how many of the $n_0$ field tests of a zero-failure acceptance test can simulation-based testing replace, with a
+finite-sample guarantee, and what does the guarantee cost when it is transferred to a unit that was never tested in the
+field?}
+
+The paper is an assessment-method contribution of the kind TSE publishes on conservative reliability claims from
+failure-free tests~\cite{salako2023unnecessity} and on Clopper--Pearson guarantees for simulation runs~\cite{bu2024cpsmc}:
+the statistics are elementary, and the contribution is to assemble them into an acceptance procedure for
+simulation-based tests, to price each route in field tests, and to audit the procedure on real data, including where
+it fails. Unlike those papers, it treats simulation evidence and the transfer to an untested unit; unlike the empirical
+studies of the virtual-to-physical gap~\cite{stocco2023mindgap,lambertenghi2025realitygap}, it converts the gap into a
+number of field tests. The empirical scope is narrow and stated as such: fixed-camera object detection, two detectors of
+one family, public benchmarks, and a demonstrator target of $\varepsilon=20\%$ (Section~\ref{sec:threats}).
+
+We answer this question for the acceptance of a deep-learning perception component. A demand is the passage of an object
+through the view of a fixed camera (an \emph{event}); a failure is an event on which the detector yields no hit on any
+sampled frame. Simulation evidence comes from a \emph{paired twin}: the real background of each real event with the object
+replaced by a rendered one drawn on the ground-truth trajectory, so that the simulated test case differs from the field
+test case only in the object. Table~\ref{tab:rq} maps the four research questions to the contributions and results.
+
+\begin{table}[t]
+\centering
+\caption{Research questions, contributions and where they are answered.}
+\label{tab:rq}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.37\columnwidth}L{0.42\columnwidth}L{0.13\columnwidth}@{}}
+\toprule
+research question & contribution & section \\
+\midrule
+RQ1: Can simulation-based tests shorten a zero-failure acceptance test, and at what price? &
+finite-sample limits: no free credit; exact price of a relaxed error level; paired-twin bound; transfer bound priced in scenes &
+\ref{sec:theory} \\
+RQ2: How many field tests does a paired twin replace for two deep-learning detectors at a fixed operating point? &
+exchange rate in field events on \nMainScenes{} public scenes, two systems under test &
+\ref{sec:rq2} \\
+RQ3: Does the guarantee survive when field failures become more frequent? &
+challenged operating point fixed in a hashed analysis plan &
+\ref{sec:rq3} \\
+RQ4: Is the twin a valid test oracle, and where does it fail? &
+null-twin check, must-fail scenarios, two named failure modes &
+\ref{sec:rq4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The contributions are as follows.
+\begin{enumerate}
+\item \emph{An accounting of field tests} (RQ1). Results~1 and~2 are direct consequences of standard testing theory
+(Result~1 is the success-run case of the no-borrowing principle of~\cite{koppschneider2020}); we state them because
+they fix the accounting. Without an assumption that links the simulator to the field, no valid acceptance
+procedure can use independent simulation-based tests to shorten a zero-failure test, for any simulator and any amount of
+simulation. Accepting a larger error probability $\delta'>\delta$ buys at most, and exactly,
+$n_0(\varepsilon,\delta)-n_0(\varepsilon,\delta')$ field tests (\ncExactA, \ncExactB, \ncExactC{} and \ncExactD{} of the
+\nNzero{} for $\delta'=7.5$, 10, 15 and 20\%). A paired twin bounds the field failure probability by the twin failure
+probability plus a discordance rate, with no assumption; calibrated across scenes, the discordance transfers to an untested
+unit as a fleet-average (not per-unit) bound whose price is the number of calibration scenes, not the number of events.
+Results~3 and~4 and their pricing are the part we add.
+\item \emph{An exchange rate for two systems under test} (RQ2). On \nMainScenes{} fixed-camera scenes from two public
+benchmarks, with two detectors of one family, the twin as built replaces no field test for the median camera; a twin run
+to convergence would replace at most the whole zero-failure plan of \nSavedOP{} events per camera (20\% target). This
+last figure is an upper bound under an assumption, not a measurement: the twin is built from the camera's own field
+events, and a twin of a new camera without them was not built.
+\item \emph{A stress test and a validity check of the twin, fixed in a hashed analysis plan} (RQ3, RQ4). The second
+detector, the challenged operating point and a null-twin that re-inserts the real object were specified and hashed
+before they were run, but after the first detector's results were known (Section~\ref{sec:design}). The audit reports
+where the procedure withdraws its claim, where it accepts a camera it should not, and two named failure modes, night
+and camera jitter, in which out-of-domain cameras pass the acceptance test.
+\end{enumerate}
+The theorems are stated in Section~\ref{sec:theory} and proved in the supplement; the code, result tables and
+pre-registration are public (Data availability).
+
+% =====================================================================================================
+\section{Background and related work}\label{sec:related}
+
+Table~\ref{tab:gap} positions the paper against four bodies of work; each paragraph ends with what is missing.
+
+\begin{table*}[t]
+\centering
+\caption{Research gap: what close work provides and what it leaves open for zero-failure acceptance with simulation evidence.}
+\label{tab:gap}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.25\textwidth}L{0.34\textwidth}L{0.36\textwidth}@{}}
+\toprule
+body of work (examples) & provides & leaves open \\
+\midrule
+Operational / statistical testing of DNNs~\cite{li2019boosting,guerriero2021operation,guerriero2024deepsample,walkinshaw2024bounding,zhang2022mltesting}
+& accuracy estimates and test-set sizes from operational samples; test generation & simulation evidence; zero-failure regime; transfer to an untested unit \\
+Simulation-based testing and the sim-to-real gap~\cite{stocco2023mindgap,biagiola2024siblings,lambertenghi2025realitygap,gao2026drivence,attaoui2025gan,munoz2024fidelity}
+& test generation; empirical transfer of failures; fidelity scores & how many field tests the simulation replaces, with a guarantee \\
+Reliability assessment from failure-free operation~\cite{miller1992nofailures,butler1993infeasibility,zhao2020operational,salako2023unnecessity,littlewood1993}
+& conservative (Bayesian) claims from failure-free tests and prior evidence; borrowing external data & frequentist price of simulation evidence; a measured sim-to-field link \\
+Combining proxy and real outcomes~\cite{angelopoulos2023ppi,luo2025sim2val,badithela2025suresim,bu2024cpsmc,zhao2025statfoundation}
+& valid inference for mean performance; Clopper--Pearson for simulation runs & rare failures; zero-failure tests; per-unit acceptance \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Operational and statistical testing of deep-learning components.} DNN testing generates and selects test
+inputs~\cite{pei2017deepxplore,tian2018deeptest,zhang2022mltesting}; operational testing estimates the accuracy a DNN
+will have in operation from a sample of operational inputs; conditioning and sampling reduce the number of labelled inputs
+needed~\cite{li2019boosting,guerriero2021operation,guerriero2024deepsample}, and computational learning theory bounds the
+size of a random test set~\cite{walkinshaw2024bounding}. Statistical model checking bounds probabilities with
+Clopper--Pearson intervals over simulation runs~\cite{bu2024cpsmc}, and controllers can be synthesised around the
+uncertainty of a perception component~\cite{calinescu2024perception}. \emph{What is missing:} the samples are operational
+(real) inputs; the question of how many of them simulated inputs may replace, and at what guarantee, is not addressed,
+and the zero-failure regime of acceptance is not treated.
+
+\emph{Simulation-based testing and the sim-to-real gap.} Simulation and synthetic data generate test cases for
+autonomous-driving DNNs~\cite{attaoui2025gan,baresi2025diffusion,amini2024translators}; Drivence inserts moving objects into
+real driving backgrounds to test multi-sensor perception~\cite{gao2026drivence}, the construction our paired twin also
+uses. Stocco et~al.\ compared virtual and physical-world testing of a driving system and identified when physical tests
+could be dropped~\cite{stocco2023mindgap}; model-level and system-level testing disagree~\cite{stocco2023modelsystem},
+several simulators used together (digital siblings) improve the transfer of failures~\cite{biagiola2024siblings}, the
+reality gap differs across testing modalities~\cite{lambertenghi2025realitygap}, and the fidelity of a digital twin can be
+scored by aligning its traces with the physical system's~\cite{munoz2024fidelity}. \emph{What is missing:} these studies
+measure whether failures transfer; in the work we reviewed, none converts a measured gap into the number of field tests that simulation replaces,
+with a finite-sample guarantee, and none audits that number when the result is transferred to an untested unit.
+
+\emph{Reliability assessment from failure-free operation.} The zero-numerator bound and the success-run test are
+classical~\cite{hanley1983,meeker2017}; in software, Miller et~al.\ estimated failure probabilities when testing
+reveals no failure~\cite{miller1992nofailures}, Butler and Finelli showed that ultra-high reliability cannot be
+quantified by testing~\cite{butler1993infeasibility}, and operational profiles define the demands~\cite{musa1993profiles}.
+Sequential tests~\cite{wald1945sequential} stop earlier on average but not in the zero-failure worst case. For software and autonomous vehicles, conservative Bayesian inference turns
+failure-free operation and prior knowledge into reliability claims without optimistic
+bias~\cite{zhao2019cbi,zhao2020operational}; the independence of tests need not be assumed~\cite{salako2023unnecessity};
+evidence from a system before a change can support claims after it~\cite{aghazadeh2022change}; and combining evidence
+for ultra-high dependability has known limits~\cite{littlewood1993}. In clinical trials, external data are borrowed through power priors and related
+schemes~\cite{ibrahim2000powerprior,viele2014borrowing}, and borrowing cannot raise power while the type-I error is
+strictly controlled~\cite{koppschneider2020}; Result~1 is the success-run case of this principle. \emph{What is missing:} a
+frequentist statement of how far simulation evidence (rather than a prior) can shorten a zero-failure test, the exact
+price of relaxing the error level, and a measured link between simulator and field that makes the transfer to a new unit
+checkable.
+
+\emph{Combining proxy and real outcomes.} Prediction-powered inference combines many proxy outcomes with few real labels
+through a paired rectifier~\cite{angelopoulos2023ppi}; Sim2Val uses simulator outputs as control
+variates~\cite{luo2025sim2val}, and SureSim combines real and simulated policy trials~\cite{badithela2025suresim}; a
+statistical foundation for scenario-based testing has been called for~\cite{zhao2025statfoundation}. \emph{What is
+missing:} these methods bound a mean performance; a miss probability is also a mean, but in the zero-failure regime the rectifier must itself be bounded
+from paired real events, which costs almost $n_0$ of them per unit (Result~3 below); we did not run these methods as
+baselines (Section~\ref{sec:threats}).

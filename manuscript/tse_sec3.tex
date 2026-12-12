@@ -1,0 +1,73 @@
+% TSE Section 5 (P6 S2): study design. v1.2 protocol + E5-E7 under PREREG_17_P6.
+\section{Study design}\label{sec:design}
+
+\emph{Systems under test.} Two frozen instance-segmentation detectors of one family: SUT1 = yolo26s-seg and SUT2 =
+yolo26n-seg (the smaller model)~\cite{ultralytics}, both the official release files (SHA-256 in the artifact), confidence
+0.25, NMS IoU 0.7, input 640 px, CPU. No model is trained or tuned. SUT1 is the detector of the exploratory phase of this
+study; SUT2 was added in an extension fixed in a hashed analysis plan (below).
+
+\emph{Field test cases.} Events are rebuilt from the pixel ground truth of CDnet 2014~\cite{cdnet2014} and
+LASIESTA~\cite{lasiesta2016} (frames in true temporal order). An event counts if its largest object has at least 256
+pixels. The \emph{static} domain is every CDnet scene outside the categories PTZ, cameraJitter, nightVideos and turbulence,
+and every LASIESTA scene outside simulated camera motion (SM) and moving camera (MC): \nMainScenes{} scenes (\nMainCDnet{}
+CDnet, \nMainLASIESTA{} LASIESTA), \nDefAllA{} events of any length and \nMainN{} of at least 32 frames. Night
+(\nNightScenes{} scenes) and camera jitter (\nJitterScenes{} scenes) are out-of-domain tiers used for must-fail checks; PTZ
+and moving-camera scenes are excluded because the twin assumes a static background. The SUT2 field outcomes come from
+running SUT2 on every foreground frame of every static-domain event (\nPsixRealFrames{} frames).
+
+\emph{Simulation-based test cases (paired twin).} Per scene, a background plate is the per-pixel median of up to 60
+frames without ground-truth foreground. For each field event and each of three sprite variants (fixed seeds), the twin
+removes the real object (mask dilated by 3 px), fills it from the plate, and draws a synthetic object on the ground-truth
+trajectory: a vehicle cut from Virtual KITTI~2~\cite{cabon2020vkitti2}, chosen by aspect ratio, or a procedurally dressed
+person rendered with MPFB~\cite{mpfb2}. The sprite height equals the ground-truth box height, its width is clamped to
+$\pm10\%$ of the box width, its brightness follows the frame luminance, and a soft shadow is added. Scene, illumination and
+background clutter stay real; only the object is synthetic. The SUT runs on twin frames until the twin hits cover all
+residues modulo 48, which is exact for every $K$ dividing 48. The twins for SUT2 are rebuilt with the same seeds and sprites
+as for SUT1; only the detector differs.
+
+\emph{Null-twin (validity check of the oracle).} The null-twin follows the twin path but pastes the \emph{real} object's
+own pixels back inside the undilated ground-truth mask, in place of a sprite. It differs from the field frame only in a
+3-pixel ring around the object and in the removed shadow, both filled from the plate. If the twin path itself (plate,
+removal, compositing) changed the SUT's outcome, the null-twin would disagree with the field.
+
+\emph{Operating points.} An operating point is $(\varepsilon,d_{\min},K)$ with events of at least $d_{\min}$ frames. The
+primary point \OPs{} $=(20\%,32,16)$ at $\delta=5\%$ was fixed before the twins were built; $\varepsilon=20\%$ is a
+demonstrator, not a safety target. At \OPs{} field misses of SUT1 are rare (\nPmainOP), so the exploratory phase could not
+test the certificate under more frequent failures. The challenged point \OPc{} is chosen by a rule fixed in the plan from the grid
+$K\in\{16,24\}\times h_{\max}\in\{\infty,96,64,48\}$ px, where $h_{\max}$ keeps the events whose median ground-truth box
+height is at most $h_{\max}$ (smaller objects), with $d_{\min}=32$ fixed: \OPc{} is the first cell, in the order of
+increasing distance from \OPs, with at least 30 events and a worst-phase field miss rate above 5\% for at least one SUT.
+$K\le d_{\min}$ keeps every phase non-empty, so a miss is a detector miss, not a sampling artefact.
+
+\emph{Analysis plan (pre-registration).} SUT2, the \OPc{} grid and rule, the null-twin and its pass criterion were written
+in an analysis plan before any SUT2 or null-twin output existed (SHA-256 \nPsixPreregHash, git tag \texttt{prereg-17-p6} in
+the artifact repository). The plan lists what was known when it was written: all SUT1 results, including how the SUT1 miss
+rate grows with $K$. It is therefore a dated analysis plan for an add-on, not a registered report: the hash fixes the
+content, the tag sits in the author's own repository, and no independent timestamp (registry or archive) exists for it.
+Only SUT2 and the null-twin outcomes were unseen. The null-twin passes for a SUT if, at \OPs{} and at \OPc, the
+paired disagreement $D_{\mathrm{null}}$ (share of phases where field and null-twin outcomes differ, averaged over events)
+is at most 2\% and the 95\% scene-bootstrap interval of the miss-rate difference $\Delta=\hat q_{\mathrm{null}}-\hat p$
+contains 0 ($B=1000$; widest interval over seeds 42--46). Taking the widest of several intervals makes a pass easier, and
+``the interval contains 0'' is absence of evidence, not equivalence; we therefore also report, post hoc, an equivalence
+view (90\% interval within $\pm2$ percentage points). The rule that would reverse the main claim of the paper (the twin
+as built saving field tests for the median camera at \OPs{} or \OPc{} for some SUT, or any violation of $p\le q+D$) was
+also fixed in advance. Before any SUT2 number was used, the extension pipeline fed with the stored SUT1 detections reproduced the
+SUT1 field outcomes on all \nPsixRealFrames{} frames (\nPsixValidMismatch{} mismatches) and every published SUT1 number at
+\OPs. The choices of the exploratory phase that were made after results were available are listed in the supplement
+(Section~S7); the static domain and the 256-pixel event definition are among them. In particular, the static domain was
+fixed by dataset labels after a \nPsixScenesVone-scene version had been analysed, and the only discordant scene of that version
+(\emph{traffic}, CDnet category cameraJitter) left the domain with its category (supplement, Table~S16). The scene-level
+bound of the static domain at \OPs{} is therefore descriptive, not confirmatory, and we give the site-level result
+(Section~\ref{sec:rq4}) equal weight.
+
+\emph{Measures and audits.} Per SUT and operating point: worst-phase field and twin miss rates $\hat p$, $\hat q$;
+discordant events $X$ and scenes $J$; fleet bound $\UCP(X,N)$ and population bound $\UCP(J,m)$; the direct plan $n_{\mathrm{dir}}$
+(the smallest Clopper--Pearson plan with 80\% power at $\hat p$; $n_0$ when $\hat p$ is small); and the exchange rate:
+a camera is accepted with no field event when its twin miss rate plus $\UCP_{\delta/2}(J_{-s},m-1)$, computed without the
+camera, is at most $\varepsilon$; the saving is $n_{\mathrm{dir}}$ if accepted and 0 otherwise. ``Twin run to convergence''
+uses the camera's twin miss rate as known, a hypothetical; ``twin as built'' bounds it from the three sprite variants per
+event counted as separate runs, which is optimistic because the variants share background and trajectory (the negative
+result for the twin as built only gets stronger without it). For the miss and discordance counts the three variants
+give one twin outcome per event by a 2-of-3 majority. Audits:
+leave-one-scene-out, two must-fail scenarios (night scenes leaking into the calibration set; out-of-domain cameras judged
+alone), and the null-twin. Seeds 42--46.

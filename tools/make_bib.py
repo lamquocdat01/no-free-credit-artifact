@@ -145,7 +145,7 @@ def entry(key, doi, m):
     def nm(x):
         return x.title() if x.isupper() else x
     authors = " and ".join(f"{nm(a.get('family', ''))}, {nm(a.get('given', ''))}".strip(", ") for a in m.get("author", [])) or None
-    title = protect(tex_escape(m["title"][0]))
+    title = protect(tex_escape(m["title"][0] + (": " + m["subtitle"][0] if m.get("subtitle") and m["subtitle"][0] not in m["title"][0] else "")))
     cont = tex_escape(m.get("container-title", [""])[0]) if m.get("container-title") else ""
     yr = (m.get("published-print") or m.get("published-online") or m.get("issued"))["date-parts"][0][0]
     f = {"title": "{" + title + "}", "year": str(yr), "doi": doi,
@@ -228,6 +228,84 @@ def simpat():
     (ROOT / "manuscript" / "refs_check_simpat.json").write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
+TSE_DOIS = {   # P6 (12-12-2026): software-engineering testing literature for the IEEE TSE version; appended to refs_simpat.bib
+    "stocco2023mindgap": "10.1109/TSE.2022.3202311",
+    "salako2023unnecessity": "10.1109/TSE.2022.3233802",
+    "bu2024cpsmc": "10.1109/TSE.2024.3392720",
+    "munoz2024fidelity": "10.1109/TSE.2024.3462978",
+    "calinescu2024perception": "10.1109/TSE.2024.3385378",
+    "attaoui2025gan": "10.1109/TSE.2025.3540549",
+    "gao2026drivence": "10.1109/TSE.2025.3650399",
+    "biagiola2024siblings": "10.1007/s10664-024-10458-4",
+    "stocco2023modelsystem": "10.1007/s10664-023-10306-x",
+    "lambertenghi2025realitygap": "10.1109/ASE63991.2025.00230",
+    "guerriero2021operation": "10.1109/ICSE43902.2021.00042",
+    "li2019boosting": "10.1145/3338906.3338930",
+    "guerriero2024deepsample": "10.1145/3597503.3639584",
+    "walkinshaw2024bounding": "10.1145/3660819",
+    "aghazadeh2022change": "10.1109/ISSREW55968.2022.00085",
+    "amini2024bridging": "10.1145/3691620.3695067",
+    "baresi2025diffusion": "10.1109/ICSE55347.2025.00206",
+    # S3 (R2 point 17): classical statistical testing in TSE, DNN testing, borrowing external evidence, sequential tests
+    "miller1992nofailures": "10.1109/32.120314",
+    "butler1993infeasibility": "10.1109/32.210303",
+    "musa1993profiles": "10.1109/52.199724",
+    "pei2017deepxplore": "10.1145/3132747.3132785",
+    "tian2018deeptest": "10.1145/3180155.3180220",
+    "zhang2022mltesting": "10.1109/TSE.2019.2962027",
+    "ibrahim2000powerprior": "10.1214/ss/1009212673",
+    "viele2014borrowing": "10.1002/pst.1589",
+    "wald1945sequential": "10.1214/aoms/1177731118",
+}
+TSE_MANUAL = r"""
+@misc{badithela2025suresim,
+  author = {Badithela, Apurva and Snyder, David and Zha, Lihan and Mikhail, Joseph and O'Kelly, Matthew and Dixit, Anushri and others},
+  title = {Reliable and Scalable Robot Policy Evaluation with Imperfect Simulators},
+  howpublished = {Preprint arXiv:2510.04354 (not peer reviewed)},
+  doi = {10.48550/arXiv.2510.04354},
+  note = {doi: \href{https://doi.org/10.48550/arXiv.2510.04354}{10.48550/arXiv.2510.04354}},
+  year = {2025}
+}
+"""
+
+
+def tse():
+    """refs_tse.bib = refs_simpat.bib + TSE_DOIS (Crossref) + TSE_MANUAL; every DOI also printed as a note (IEEEtran.bst
+    does not print the doi field)."""
+    import re as _re
+    out, log = [], []
+    for key, doi in TSE_DOIS.items():
+        st, m = fetch(doi)
+        out.append(entry(key, doi, m))
+        log.append(dict(key=key, doi=doi, http=st, container=(m.get("container-title") or [""])[0], title=m["title"][0],
+                        authors=[a.get("family") for a in m.get("author", [])][:4], checked=str(date.today())))
+        print("OK ", key, "|", (m.get("container-title") or [""])[0][:40], "|", m["title"][0][:70])
+        time.sleep(0.5)
+    base = (ROOT / "manuscript" / "refs_simpat.bib").read_text(encoding="utf-8")
+
+    def add_note(mm):
+        body = mm.group(0)
+        if "note = " in body or "doi = {" not in body:
+            return body
+        d = _re.search(r"doi = \{([^}]*)\}", body).group(1)
+        return body.replace("doi = {" + d + "}", "doi = {" + d + "},\n  note = {doi: \\href{https://doi.org/" + d + "}{"
+                            + d.replace("_", "\\_") + "}}", 1)
+    base = _re.sub(r"@\w+\{[^@]*", add_note, base)
+
+    def protect(mm):  # S3 (R2 point 22): IEEEtran lower-cases titles; protect acronyms and proper nouns
+        t = mm.group(1)
+        for w in ("Clopper-Pearson", "Clopper--Pearson", "Monte Carlo", "Type I", "DeepXplore", "DeepTest", "Drivence",
+                  "Sim2Val", "SureSim", "YOLO"):
+            t = t.replace(w, "{" + w + "}")
+        t = _re.sub(r"(?<![{\\\w])([A-Z]{2,}[A-Za-z0-9]*)(?![}\w])", r"{\1}", t)
+        return "title = {" + t + "},"
+    out = [_re.sub(r"title = \{(.*)\},", protect, e) for e in out]
+    (ROOT / "manuscript" / "refs_tse.bib").write_text(
+        "% refs_tse.bib (P6, tools/make_bib.py --tse): refs_simpat.bib + SE testing literature\n" + base + "\n"
+        + "\n".join(out) + TSE_MANUAL, encoding="utf-8")
+    (ROOT / "manuscript" / "refs_check_tse.json").write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 def main():
     out, log = [], []
     for key, doi in DOIS.items():
@@ -253,4 +331,4 @@ def main():
 
 if __name__ == "__main__":
     import sys
-    simpat() if "--simpat" in sys.argv else main()
+    tse() if "--tse" in sys.argv else (simpat() if "--simpat" in sys.argv else main())

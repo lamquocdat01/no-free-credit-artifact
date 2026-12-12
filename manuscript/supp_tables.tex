@@ -22,7 +22,7 @@ events of at least $d_{\min}=32$ frames & 203 & 82 \\
 
 \begin{table}[H]
 \centering
-\caption{Sprite-variant rule (twin catches if $\ge r$ of 3 variants catch) at OP$^\ast$: worst-phase discordant events; phase-averaged count under the rule (exp.) and averaged over the three variants (var.\ mean, the parenthesised count of the main text); bounds.}
+\caption{Sprite-variant rule (twin catches if $\ge r$ of 3 variants catch) at OP$^\ast$: worst-phase discordant events; phase-averaged count under the rule (exp.) and averaged over the three variants (var.\ mean); bounds.}
 \label{tab:rules}
 \small
 \begin{tabular}{@{}llrrrrrrr@{}}
@@ -135,7 +135,7 @@ $d_{\min}$ & $K$ & $\hat p$ & $n_{\mathrm{dir}}$ & saved & cams & as built & CPU
 \endgroup
 \begin{table}[H]
 \centering
-\caption{Night scenes at OP$^\ast$: real miss rate split into detector and temporal misses, twin miss rate, discordance, and whether the camera is falsely certified when judged with a bound from the static scenes only.}
+\caption{Night scenes at OP$^\ast$ (phase-averaged convention; the worst-phase version is Table~\ref{tab:ood}): real miss rate split into detector and temporal misses, twin miss rate, discordance, and whether the camera is falsely certified when judged with a bound from the static scenes only.}
 \label{tab:nightOP}
 \small
 \begin{tabular}{@{}lrrrrrrrr@{}}
@@ -210,7 +210,7 @@ point & scene & $n$ & $D_s$ & $p_s$ & $q_s$ & $U_{-s}$ & $p_s>q_s+U$ & false cer
 
 \begin{table}[H]
 \centering
-\caption{Synthetic-vs-real classifier (logistic), median AUC over target sets: all targets (main text) and CDnet targets only.}
+\caption{Synthetic-vs-real classifier (logistic), median AUC over target sets: all targets and CDnet targets only.}
 \label{tab:iw}
 \small
 \begin{tabular}{@{}lrr@{}}
@@ -247,7 +247,7 @@ vehicle & $>$40\% & 3881 & 64.9\% & 74.2\% & -9.3 \\
 
 \begin{table}[H]
 \centering
-\caption{C5a: twin miss rate when every event is shortened by $x$.}
+\caption{Monotonicity check: twin miss rate when every event is shortened by $x$.}
 \label{tab:c5a}
 \small
 \begin{tabular}{@{}rrrrrrr@{}}
@@ -273,7 +273,7 @@ $d_{\min}$ & $K$ & $x=0$ & 10\% & 25\% & 50\% & per event monotone \\
 \begingroup\footnotesize
 \begin{table}[H]
 \centering
-\caption{Empirical C2: two-tier procedure with each simulator (100{,}000 runs), $\delta'=7.5/10/15/20\%$.}
+\caption{Result 2 in practice: two-tier procedure with each simulator (100{,}000 runs), $\delta'=7.5/10/15/20\%$.}
 \label{tab:c2emp}
 \begin{tabular}{@{}llrrll@{}}
 \toprule
@@ -309,7 +309,7 @@ OP$^\ast$ & main & 114 & 0.9\% & 0.9\% & 1.4\% & 3.5\% & 0 & 2.59\% & 0/48 & 6.0
 \endgroup
 \begin{table}[H]
 \centering
-\caption{Exchange rate under the worst-phase convention (48 static cameras; twin run to convergence).}
+\caption{Exchange rate under the worst-phase convention (48 static cameras; twin run to convergence; the phase-averaged count of the main text is 46). Twin runs: median number of twin runs a camera needs to bound its own twin miss rate (twin as built).}
 \label{tab:worstx}
 \small
 \begin{tabular}{@{}lrrrrrr@{}}

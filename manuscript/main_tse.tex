@@ -1,0 +1,71 @@
+\documentclass[lettersize,journal]{IEEEtran}
+% IEEE TSE version (P6, 12-12-2026). All numbers come from numbers.tex, numbers_p6.tex and ../proofs_numbers.tex
+% (generated from results/*.json by tools/make_numbers.py, tools/make_numbers_p6.py, tools/make_proofs_numbers.py);
+% bibliography refs_tse.bib (tools/make_bib.py --tse, DOIs checked on Crossref). Build: bash build_tse.sh
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{numbers.tex}
+\input{numbers_p6.tex}
+\input{../proofs_numbers.tex}
+\input{title_tse.tex}
+\hypersetup{pdftitle={\PaperTitle}, pdfauthor={Dat Lam Quoc},
+pdfkeywords={acceptance testing, simulation-based testing, deep learning, perception, zero-failure test, sim-to-real gap}}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\UCP}{U}
+\newcommand{\OPs}{$\mathrm{OP}^\ast$}
+\newcommand{\OPc}{$\mathrm{OP}_{\mathrm{c}}$}
+
+\begin{document}
+\title{\PaperTitle}
+\author{Dat~Lam~Quoc%
+\thanks{D. Lam Quoc is with the School of Business and Technology (FSB), FPT University, Ho Chi Minh City, Viet Nam
+(e-mail: lamquocdat@gmail.com; ORCID: 0009-0004-5432-9343).}}
+
+\markboth{IEEE Transactions on Software Engineering}{Lam Quoc: Field Tests Replaced by Simulation-Based Testing}
+
+\maketitle
+
+\begin{abstract}
+\input{abstract_tse.tex}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Acceptance testing, simulation-based testing, deep learning testing, operational testing, software reliability
+\end{IEEEkeywords}
+
+\input{tse_sec1.tex}
+\input{tse_sec2.tex}
+\input{tse_sec3.tex}
+\input{tse_sec4.tex}
+\input{tse_sec5.tex}
+
+\section*{Data availability}
+Code, event manifests, result tables, the pre-registration and the CC0 person-sprite set are public at
+\url{https://github.com/lamquocdat01/no-free-credit-ress-artifact} (tag \texttt{tse-v1.0}). Raw frames (CDnet 2014,
+LASIESTA, BMC) and Virtual KITTI~2 sprites are not redistributed under their licences; the repository gives download
+instructions and SHA-256 checksums to regenerate every derived file.
+
+\section*{Acknowledgment}
+The author used Claude (Anthropic), a generative AI assistant, to write analysis and plotting scripts, to check the
+numbers of the manuscript against the result files, and to draft and copy-edit text in all sections. The author reviewed
+and edited the content and takes full responsibility for it. Every number in the manuscript is generated from the released result files and re-derived
+by a separate checking script (Data availability).
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs_tse}
+
+\begin{IEEEbiographynophoto}{Dat Lam Quoc}
+is a researcher with the School of Business and Technology (FSB), FPT University, Ho Chi Minh City, Viet Nam.
+\end{IEEEbiographynophoto}
+
+\end{document}

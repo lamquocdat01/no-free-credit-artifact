@@ -1,0 +1,2400 @@
+{
+  "meta": {
+    "doc": "P6 S3 post-hoc addenda (written after the internal R2 review of 12-12-2026; NOT part of the pre-registration).\nUses the same inputs as p6_analyse.py and changes none of its numbers. Writes results/p6_r2_addenda.json:\n  (1) worst-phase acceptance per camera at OP* and OP_c: leave-one-scene-out bound (as in the paper) and the full-sample\n      bound U(J, m; delta/2) as a contrast; accepted cameras listed with their discordance flag (R2 point 10);\n  (2) reverse disagreement: events missed by the twin at some phase while the field catches at every phase (R2 point 15);\n  (3) equivalence (TOST) view of the null-twin: 90% scene-bootstrap interval of Delta inside +-2 pp (R2 point 16);\n  (4) bounds quoted in the text: U(J,48; delta) and U(J,48; delta/2) for J = 0..4 (R2 points 8, 9).",
+    "post_hoc": true
+  },
+  "accept": {
+    "SUT1": {
+      "OP*": {
+        "J": 0,
+        "m": 48,
+        "loso": {
+          "accepted": 44,
+          "false_accept": 0,
+          "accepted_discordant": 0,
+          "cameras": [
+            {
+              "video": "I_BS_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_BS_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_RA_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_RA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "backdoor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "blizzard",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "boats",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "bungalows",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "busStation",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "canoe",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "copyMachine",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "corridor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "cubicle",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "lakeSide",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "library",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "overpass",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "park",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "parking",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "pedestrians",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "peopleInShade",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "skating",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "snowFall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "streetLight",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "tramCrossroad_1fps",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "turnpike_0_5fps",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "wetSnow",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "winterDriveway",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            }
+          ]
+        },
+        "full": {
+          "accepted": 44,
+          "false_accept": 0,
+          "accepted_discordant": 0,
+          "cameras": [
+            {
+              "video": "I_BS_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_BS_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_RA_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_RA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "backdoor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "blizzard",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "boats",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "bungalows",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "busStation",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "canoe",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "copyMachine",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "corridor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "cubicle",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "lakeSide",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "library",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "overpass",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "park",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "parking",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "pedestrians",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "peopleInShade",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "skating",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "snowFall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "streetLight",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "tramCrossroad_1fps",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "turnpike_0_5fps",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "wetSnow",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "winterDriveway",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            }
+          ]
+        }
+      },
+      "OP_c": {
+        "J": 3,
+        "m": 48,
+        "loso": {
+          "accepted": 43,
+          "false_accept": 2,
+          "accepted_discordant": 2,
+          "cameras": [
+            {
+              "video": "I_BS_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_BS_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_RA_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_RA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "backdoor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "blizzard",
+              "discordant": true,
+              "p_w": 0.3333333333333333,
+              "q_w": 0.0,
+              "false_accept": true
+            },
+            {
+              "video": "boats",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "bungalows",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "busStation",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "canoe",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "copyMachine",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "corridor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "lakeSide",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "library",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "overpass",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "park",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "parking",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "pedestrians",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "peopleInShade",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "skating",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "snowFall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "streetLight",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "tramCrossroad_1fps",
+              "discordant": true,
+              "p_w": 1.0,
+              "q_w": 0.0,
+              "false_accept": true
+            },
+            {
+              "video": "turnpike_0_5fps",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "wetSnow",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "winterDriveway",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            }
+          ]
+        },
+        "full": {
+          "accepted": 43,
+          "false_accept": 2,
+          "accepted_discordant": 2,
+          "cameras": [
+            {
+              "video": "I_BS_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_BS_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_RA_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_RA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "backdoor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "blizzard",
+              "discordant": true,
+              "p_w": 0.3333333333333333,
+              "q_w": 0.0,
+              "false_accept": true
+            },
+            {
+              "video": "boats",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "bungalows",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "busStation",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "canoe",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "copyMachine",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "corridor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "lakeSide",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "library",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "overpass",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "park",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "parking",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "pedestrians",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "peopleInShade",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "skating",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "snowFall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "streetLight",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "tramCrossroad_1fps",
+              "discordant": true,
+              "p_w": 1.0,
+              "q_w": 0.0,
+              "false_accept": true
+            },
+            {
+              "video": "turnpike_0_5fps",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "wetSnow",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "winterDriveway",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            }
+          ]
+        }
+      }
+    },
+    "SUT2": {
+      "OP*": {
+        "J": 1,
+        "m": 48,
+        "loso": {
+          "accepted": 44,
+          "false_accept": 1,
+          "accepted_discordant": 1,
+          "cameras": [
+            {
+              "video": "I_BS_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_BS_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_OC_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_OC_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_RA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "backdoor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "blizzard",
+              "discordant": true,
+              "p_w": 0.3333333333333333,
+              "q_w": 0.0,
+              "false_accept": true
+            },
+            {
+              "video": "boats",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "bungalows",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "busStation",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "canoe",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "copyMachine",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "corridor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "cubicle",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.08333333333333333,
+              "false_accept": false
+            },
+            {
+              "video": "fall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "lakeSide",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "library",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "overpass",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "park",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "parking",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "pedestrians",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "peopleInShade",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "skating",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "snowFall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "streetLight",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "tramCrossroad_1fps",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "turnpike_0_5fps",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "winterDriveway",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            }
+          ]
+        },
+        "full": {
+          "accepted": 44,
+          "false_accept": 1,
+          "accepted_discordant": 1,
+          "cameras": [
+            {
+              "video": "I_BS_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_BS_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_OC_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_OC_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_RA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "backdoor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "blizzard",
+              "discordant": true,
+              "p_w": 0.3333333333333333,
+              "q_w": 0.0,
+              "false_accept": true
+            },
+            {
+              "video": "boats",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "bungalows",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "busStation",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "canoe",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "copyMachine",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "corridor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "cubicle",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.08333333333333333,
+              "false_accept": false
+            },
+            {
+              "video": "fall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "lakeSide",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "library",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "overpass",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "park",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "parking",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "pedestrians",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "peopleInShade",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "skating",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "snowFall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "streetLight",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "tramCrossroad_1fps",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "turnpike_0_5fps",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "winterDriveway",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            }
+          ]
+        }
+      },
+      "OP_c": {
+        "J": 4,
+        "m": 48,
+        "loso": {
+          "accepted": 3,
+          "false_accept": 3,
+          "accepted_discordant": 3,
+          "cameras": [
+            {
+              "video": "blizzard",
+              "discordant": true,
+              "p_w": 0.3333333333333333,
+              "q_w": 0.0,
+              "false_accept": true
+            },
+            {
+              "video": "fountain02",
+              "discordant": true,
+              "p_w": 0.5,
+              "q_w": 0.0,
+              "false_accept": true
+            },
+            {
+              "video": "tramCrossroad_1fps",
+              "discordant": true,
+              "p_w": 1.0,
+              "q_w": 0.0,
+              "false_accept": true
+            }
+          ]
+        },
+        "full": {
+          "accepted": 41,
+          "false_accept": 3,
+          "accepted_discordant": 3,
+          "cameras": [
+            {
+              "video": "I_BS_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_BS_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_CA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_IL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_MB_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_OC_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "I_SI_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_CL_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_RA_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SN_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "O_SU_02",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "backdoor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "blizzard",
+              "discordant": true,
+              "p_w": 0.3333333333333333,
+              "q_w": 0.0,
+              "false_accept": true
+            },
+            {
+              "video": "boats",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "bungalows",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "busStation",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "canoe",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "copyMachine",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "corridor",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain01",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "fountain02",
+              "discordant": true,
+              "p_w": 0.5,
+              "q_w": 0.0,
+              "false_accept": true
+            },
+            {
+              "video": "lakeSide",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "library",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "overpass",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "park",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "parking",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "pedestrians",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "peopleInShade",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "snowFall",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "streetLight",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "tramCrossroad_1fps",
+              "discordant": true,
+              "p_w": 1.0,
+              "q_w": 0.0,
+              "false_accept": true
+            },
+            {
+              "video": "turnpike_0_5fps",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            },
+            {
+              "video": "winterDriveway",
+              "discordant": false,
+              "p_w": 0.0,
+              "q_w": 0.0,
+              "false_accept": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "reverse": {
+    "SUT1": {
+      "OP*": {
+        "num": 3,
+        "den": 114,
+        "forward": 0
+      },
+      "OP_c": {
+        "num": 3,
+        "den": 114,
+        "forward": 3
+      }
+    },
+    "SUT2": {
+      "OP*": {
+        "num": 4,
+        "den": 114,
+        "forward": 1
+      },
+      "OP_c": {
+        "num": 4,
+        "den": 114,
+        "forward": 5
+      }
+    }
+  },
+  "null_tost": {
+    "SUT1": {
+      "OP*": {
+        "ci90_per_seed": [
+          [
+            -0.0023584905660377353,
+            0.011217948717948718
+          ],
+          [
+            -0.0024999999999999988,
+            0.009839485867446394
+          ],
+          [
+            -0.0024999999999999988,
+            0.010504233870967739
+          ],
+          [
+            -0.002605537280701752,
+            0.01033464566929134
+          ],
+          [
+            -0.002747252747252748,
+            0.009930570305862363
+          ]
+        ],
+        "ci90_union": [
+          -0.002747252747252748,
+          0.011217948717948718
+        ],
+        "margin": 0.02,
+        "equivalent": true
+      },
+      "OP_c": {
+        "ci90_per_seed": [
+          [
+            -0.0021712810672514606,
+            0.012205750029025887
+          ],
+          [
+            -0.002692652329749108,
+            0.011337176916221032
+          ],
+          [
+            -0.0023809523809523794,
+            0.011397979830421375
+          ],
+          [
+            -0.002359613656783474,
+            0.011910485347985342
+          ],
+          [
+            -0.0026285213785213818,
+            0.01108982974910394
+          ]
+        ],
+        "ci90_union": [
+          -0.002692652329749108,
+          0.012205750029025887
+        ],
+        "margin": 0.02,
+        "equivalent": true
+      }
+    },
+    "SUT2": {
+      "OP*": {
+        "ci90_per_seed": [
+          [
+            0.0,
+            0.02832180611785874
+          ],
+          [
+            0.0,
+            0.026712091619318173
+          ],
+          [
+            0.0,
+            0.026151045095457535
+          ],
+          [
+            0.0,
+            0.027248597756410253
+          ],
+          [
+            0.0,
+            0.026878793718084583
+          ]
+        ],
+        "ci90_union": [
+          0.0,
+          0.02832180611785874
+        ],
+        "margin": 0.02,
+        "equivalent": false
+      },
+      "OP_c": {
+        "ci90_per_seed": [
+          [
+            0.0008977193245403678,
+            0.025775296952039433
+          ],
+          [
+            0.0015404541446208115,
+            0.02327448416158094
+          ],
+          [
+            0.0018071026470235904,
+            0.02339975845410628
+          ],
+          [
+            0.0018405062652850266,
+            0.02386403093434344
+          ],
+          [
+            0.0020310545653533497,
+            0.023878931781045745
+          ]
+        ],
+        "ci90_union": [
+          0.0008977193245403678,
+          0.025775296952039433
+        ],
+        "margin": 0.02,
+        "equivalent": false
+      }
+    }
+  },
+  "bounds": {
+    "J0": {
+      "delta": 0.060503409348894296,
+      "delta_half": 0.0739727853472802
+    },
+    "J1": {
+      "delta": 0.09505862462413558,
+      "delta_half": 0.11069616059315224
+    },
+    "J2": {
+      "delta": 0.1254144044744802,
+      "delta_half": 0.14254097320137743
+    },
+    "J3": {
+      "delta": 0.15368899887333964,
+      "delta_half": 0.17195993079057043
+    },
+    "J4": {
+      "delta": 0.18063652079730355,
+      "delta_half": 0.1998280141993809
+    }
+  }
+}

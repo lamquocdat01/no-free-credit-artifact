@@ -1,0 +1,16 @@
+2026-12-12T08:04:09 START validate_dump (free RAM 12.94 GB): p6_real.py --source dump --name sut1dump --workers 3
+2026-12-12T08:05:49 END validate_dump rc=1 100s min free RAM 12.48 GB
+2026-12-12T08:05:49 ABORT sequence at validate_dump
+2026-12-12T08:07:21 START validate_dump (free RAM 12.62 GB): p6_real.py --source dump --name sut1dump --workers 3
+2026-12-12T08:17:22 END validate_dump rc=0 601s min free RAM 11.54 GB
+2026-12-12T08:17:54 START pilot_sut2 (free RAM 12.91 GB): p6_real.py --source live --name sut2_pilot --workers 3 --pilot 5
+2026-12-12T08:29:54 END pilot_sut2 rc=0 720s min free RAM 10.12 GB
+2026-12-12T08:30:25 START real_sut2 (free RAM 12.44 GB): p6_real.py --source live --name sut2 --workers 3
+2026-12-12T09:39:25 END real_sut2 rc=0 4140s min free RAM 8.90 GB
+2026-12-12T09:39:25 START twin_sut2 (free RAM 13.82 GB): build_twin.py v17 --workers 3 --preview 0 --select aspect --profile none --tag p6_sut2 --tier main
+2026-12-12T10:51:25 END twin_sut2 rc=0 4320s min free RAM 8.73 GB
+2026-12-12T10:51:25 START null (free RAM 13.40 GB): p6_null.py --workers 3
+2026-12-12T10:51:46 END null rc=1 20s min free RAM 13.39 GB
+2026-12-12T10:51:46 ABORT sequence at null
+2026-12-12T11:01:51 START null (free RAM 14.92 GB): p6_null.py --workers 3
+2026-12-12T12:17:51 END null rc=0 4560s min free RAM 9.66 GB

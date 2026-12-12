@@ -1,0 +1,133 @@
+% TSE Section 6 (P6 S2): results for RQ2-RQ4. v1.2 numbers (numbers.tex) + E5-E7 (numbers_p6.tex).
+\section{Results}\label{sec:results}
+
+\subsection{RQ2: how many field tests does the twin replace?}\label{sec:rq2}
+
+\emph{SUT1 at \OPs.} In the static domain, \nMainDw{} of \nMainN{} events are discordant at \OPs; hence
+$\UCP(X,N)=\nMainUfleet$ and, with $J=\nMainJ$ of \nMainM{} scenes, $\UCP(J,m)=\nMainUpop$ (Table~\ref{tab:tiers}). Both
+are below $\varepsilon/2=10\%$, so the transfer claim stands for the declared domain at scene level; this domain was
+fixed after a \nPsixScenesVone-scene version had been analysed (Section~\ref{sec:design}), and the claim is withdrawn at site level
+(Section~\ref{sec:rq4}). The direct test needs
+$n_0=\nNzeroTwenty$ events at the 20\% target. \textbf{The twin as built replaces no field test for the median camera:}
+\nTcamfinOPS{} of \nMainScenes{} cameras save any, because three twin runs per event cannot bound a camera's own twin miss
+rate tightly enough (Fig.~\ref{fig:exchange}). A twin run to convergence would accept \nSavedCamOP{} of \nMainScenes{} cameras with no field event under phase-averaged
+rates, and \nPsixOneOpsAccLoso{} under the worst-phase rule (Table~\ref{tab:p6}, columns conv.\ and acc.), saving the whole
+plan of \nSavedOP{} events each, at a measured \nCpuPerSavedOP{} CPU-hours per saved event. This is an upper bound under an
+assumption, not a measurement: the twin is built from the camera's own field events, so the saving requires that the
+calibrated discordance carries over to twins of new cameras built without them, which we did not build. It is also
+limited by the benchmark: a static camera has \nMainN{}/\nMainScenes{} qualifying events on average, so a camera's own
+``truth'' is a pool of a few events.
+
+\emph{SUT2 at \OPs.} The smaller detector misses more in the field, \nPsixTwoOpsPw{} events at the worst phase against
+\nPsixOneOpsPw{} for SUT1 (Table~\ref{tab:p6}). Its twins are discordant on \nPsixTwoOpsDw{} event in \nPsixTwoOpsJ{} scene,
+so the population bound rises to \nPsixTwoOpsUpop, still below $\varepsilon/2$. The exchange rate does not change in
+substance: the twin as built saves for \nPsixTwoOpsCamFin{} cameras, and a twin run to convergence for \nPsixTwoOpsCamKnown{}
+of \nPsixTwoOpsM{} (median \nPsixTwoOpsSavedKnown{} events). Unlike SUT1, a converged twin would accept \nPsixTwoOpsFaW{} camera whose own
+worst-phase field miss rate exceeds $\varepsilon$ while the domain rule is satisfied: the population bound holds on average
+over cameras, not for each camera (Result~4), and SUT2 shows that this gap is not hypothetical. The accepted camera is the
+discordant one: the bound for camera $s$ is computed without $s$, so a discordant camera faces $J_{-s}=J-1$ and a smaller
+bound than the concordant cameras. The per-event identity $p\le q+D$ holds, as it must, for every event, phase, $K$ and SUT.
+
+\emph{Answer to RQ2.} With the twin as built, simulation-based testing replaces no field test for the median camera, for
+either SUT; part of this is a property of the benchmark, whose cameras hold few events each. Even a converged twin, a
+hypothetical, can replace at most the zero-failure plan itself, which is short when the field miss rate
+is low.
+
+\begin{table}[t]
+\centering
+\caption{SUT1 certificates by tier at \OPs{} ($\delta=5\%$, worst phase; phase-averaged rates in the supplement).
+$J$: scenes with a discordant event. ``All tiers'' also contains the turbulence tier (two scenes, not listed;
+supplement, Section~S9).}
+\label{tab:tiers}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+tier & $N$ & $\hat p$ & $\hat q$ & $X$ & $\UCP(X,N)$ & $J/m$ & $\UCP(J,m)$ \\
+\midrule
+static & \nMainN & \nWPSpMain & \nWPSqMain & \nMainDw & \nMainUfleet & \nMainJ/\nMainM & \nMainUpop \\
+camera jitter & \nJitN & \nWPSpJit & \nWPSqJit & \nJitDw & \nJitUfleet & \nJitJ/\nJitM & \nJitUpop \\
+night & \nNightN & \nWPSpNight & \nWPSqNight & \nNightDw & \nNightUfleet & \nNightJ/\nNightScenes & \nNightUpop \\
+all tiers & \nAllN & \nWPSpAll & \nWPSqAll & \nAllDw & \nAllUfleet & \nAllJ/\nAllM & \nAllUpop \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{tab_p6_main.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_exchange_rate.pdf}
+\caption{SUT1 exchange rate: field events saved per static camera (median and interquartile range over \nMainScenes{}
+cameras) against the static-domain field miss rate, one point per $(d_{\min},K)$ at $\varepsilon=20\%$. Blue: twin run to
+convergence; orange: twin as built (three runs per event). Vertical axis symmetric log (linear below 10). Circled: \OPs.}
+\label{fig:exchange}
+\end{figure}
+
+\subsection{RQ3: does the guarantee survive more frequent field failures?}\label{sec:rq3}
+
+\input{tab_p6_grid.tex}
+
+By the rule of the analysis plan, \OPc{} is cell \nPsixOpcIndex{} of the grid: $K=\nPsixOpcK$ with no size restriction
+($h_{\max}=\nPsixOpcH$), where SUT2 misses \nPsixTwoOpcPw{} events at the worst phase (\nPsixTwoOpcPwPct, scene-bootstrap 95\%
+interval \nPsixTwoOpcPwCi) and SUT1 \nPsixOneOpcPw{} (Table~\ref{tab:p6}; every grid cell is in Table~\ref{tab:p6grid}). Here the twin is tested: discordances appear for both systems, \nPsixOneOpcDw{} events in
+\nPsixOneOpcJ{} scenes for SUT1 and \nPsixTwoOpcDw{} events in \nPsixTwoOpcJ{} scenes for SUT2. The population bound
+becomes \nPsixOneOpcUpop{} and \nPsixTwoOpcUpop, above $\varepsilon/2$, so the domain rule \emph{withdraws} the transfer
+claim for both systems. The twin as built saves for \nPsixOneOpcCamFin{} and \nPsixTwoOpcCamFin{} cameras. Ignoring the domain
+rule would be unsafe: a converged twin would then accept cameras whose own worst-phase field miss rate exceeds
+$\varepsilon$ (\nPsixOneOpcFaW{} for SUT1, \nPsixTwoOpcFaW{} for SUT2). These false acceptances are partly produced by the
+leave-one-scene-out bound: for SUT2 at \OPc{} the four discordant scenes make the bound exceed $\varepsilon$ for every
+concordant camera, so the only cameras accepted (\nPsixTwoOpcAccLoso) are discordant ones (\nPsixTwoOpcAccLosoDisc), each
+facing three discordant scenes instead of four. With the full-sample bound $\UCP_{\delta/2}(J,m)$ instead (post hoc),
+\nPsixTwoOpcAccFull{} cameras are accepted, \nPsixTwoOpcFaFull{} of them false acceptances; for SUT1 the two rules
+agree (\nPsixOneOpcAccFull{} accepted, \nPsixOneOpcFaFull{} false). Either way the domain rule, not the per-camera rule, is
+what keeps these cameras out.
+
+\emph{Answer to RQ3.} Where field failures become more frequent (still \nPsixTwoOpcPwPct{} at most, against a 20\% target),
+the twin's discordance becomes visible and the population bound,
+counted in scenes, rises above the domain threshold for both SUTs; the procedure then falls back to field testing. The
+measured price of the transfer is therefore not only the number of calibration scenes but also their discordance, which
+grows with the field miss rate.
+
+\subsection{RQ4: is the twin a valid test oracle, and where does it fail?}\label{sec:rq4}
+
+\input{tab_p6_null.tex}
+
+\emph{Null-twin.} The null-twin runs the whole twin path (plate, removal mask, compositing) but pastes back the real
+object, so any difference from the field outcome is caused by the path itself. Both systems pass the criterion of the analysis
+plan (Table~\ref{tab:null}): the paired disagreement stays at or below \nPsixNullTwoOpcD{} (limit 2\%), and the 95\%
+interval of $\Delta=\hat q_{\mathrm{null}}-\hat p$ contains 0 at both points. The pass is narrow in one cell: for SUT2 at \OPc{}
+the widest interval over the five bootstrap seeds starts at \nPsixNullTwoOpcLo{} points, and \nPsixNullTwoOpcSeedsExcl{} of the
+5 seeds alone exclude 0, so the verdict rests on the widest-interval rule of the plan. An equivalence view, added post hoc after an internal
+review, is stricter: the 90\% interval of $\Delta$ lies within $\pm2$ points for SUT1 (\nPsixNullOneOpsTost, \nPsixNullOneOpcTost)
+but not for SUT2 (\nPsixNullTwoOpsTost, \nPsixNullTwoOpcTost), so for SUT2 equivalence of the twin path is not shown. The direction of every difference is
+the same: the twin path misses slightly \emph{more} than the field (\nPsixNullTwoOpcQw{} against \nPsixNullTwoOpcPw{} events at
+the worst phase for SUT2 at \OPc), so the path biases $\hat q$ upward, the conservative direction for an acceptance decision.
+At $K=1$ over all \nPsixNullOneKoneN{} events (sensitivity), the disagreement is \nPsixNullOneKoneD{} for SUT1 and
+\nPsixNullTwoKoneD{} for SUT2.
+
+\emph{Answer to RQ4 (part one).} At the two points of the plan, the compositing path alone changes the outcome on at most
+\nPsixNullTwoOpcD{} of phases (above 2\% only in the $K=1$ sensitivity for SUT2), and where it changes it, it errs towards
+rejection. Equivalence within two points is shown for SUT1, not for SUT2. The twin also misses events the field catches
+(\nPsixOneOpsRev{} for SUT1 and \nPsixTwoOpsRev{} for SUT2 at \OPs); $D$ does not count these, so a pessimistic twin has a low
+$D$ by construction, and $D$ measures validity only in the direction that matters for acceptance. The null-twin cannot test the rendered objects, which the next two checks address by their failures.
+
+\emph{Must-fail: night scenes in the calibration set.} We add $k$ of the 6 night scenes to the calibration as if they
+were static scenes; at \OPs{} every field miss of these scenes is a detector miss. The transfer bound rises with $k$ from
+\nLeakUpopZero{} to \nLeakUpopSix, with no subset withdrawn at $k=1$, crossing $\varepsilon/2$ for some subsets at $k=\nLeakWithdrawKfirst$ and for all at
+$k=\nLeakWithdrawK$. A single contaminated scene is tolerated; from two on the domain-level certificate is withdrawn for some or all subsets, and no static camera is falsely accepted (\nMainFCleak).
+
+\emph{Out-of-domain pass-through.} The domain rule does not protect an out-of-domain camera judged alone. Night twins miss
+few events (twin miss rate \nWPSqNight{} at the worst phase against a field \nWPSpNight), because the appearance model only
+dims the sprite and has no headlights, glare or sensor noise; judged with the bound from the static scenes,
+\nOODSNightfa{} of \nOODSNightcams{} night cameras are falsely accepted at \OPs. The same happens to a shaking camera:
+\nOODSJitfa{} of \nOODSJitcams{} camera-jitter cameras is falsely accepted (\emph{traffic}, worst-phase field miss rate
+\nOODSJitFApw), because the synthetic object is drawn on a stabilised plate while the field frames shake. Night tuning was
+attempted under a criterion fixed in advance (held-out median discordance at most 5\%); the held-out median was
+\nNightHeldD{} on \nNightHeldN{} events (supplement, Section~S5), the criterion failed, and night is outside the domain. We call these two named
+modes \emph{out-of-domain pass-through}: the twin is a valid oracle only inside the declared domain, and the domain must be
+checked by other means.
+
+\emph{Sites.} Several LASIESTA sequences share a set-up, which makes the site a defensible sampling unit. Grouping the static scenes into \nSiteSm{} sites (CDnet categories and LASIESTA sequence groups), the
+population bound becomes $\UCP(J_{\mathrm{site}},m_{\mathrm{site}})=\nSiteSU$, above $\varepsilon/2$: the transfer claim
+stands at scene level and is withdrawn at site level, already at \OPs{} and for SUT1.
