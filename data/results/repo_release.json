@@ -1,25 +1,16 @@
 {
- "tag": "tse-v1.0",
- "repository": "https://github.com/lamquocdat01/no-free-credit-artifact",
- "note": "IEEE TSE version (v1.1 package): code and result files as of data_commit; tag tse-v1.0 points to the next commit, which adds the rebuilt manuscript PDFs and this file. Base-study numbers unchanged; extension E5-E7 fixed at tag prereg-17-p6.",
- "analysis_plan": {
-  "tag": "prereg-17-p6",
-  "commit": "b826998",
-  "sha256_PREREG_17_P6.md": "e56a1cc07dca60d6e51950a4b35c6a498093b277923f51eb8cd60b09b5a34626"
- },
+ "tag": "ress-v1.2",
+ "commit": "890465bd9267486d4e1aea348ab13fafee7cef13",
+ "repository": "https://github.com/lamquocdat01/no-free-credit-ress-artifact",
+ "note": "commit A''' (data + code, label-based static domain: CDnet without PTZ/cameraJitter/nightVideos/turbulence, LASIESTA without SM/MC) tagged before the manuscript commit; cited in the Data availability statement",
  "previous": [
   {
-   "version": "v1.2 (48-scene domain)",
-   "commit": "890465bd9267486d4e1aea348ab13fafee7cef13"
-  },
-  {
-   "version": "v1.1 (76 scenes)",
+   "tag": "ress-v1.1",
    "commit": "22da0795de098af5e1bc229918e1a6d3b105997e"
   },
   {
-   "version": "v1.0 (78 scenes)",
+   "tag": "ress-v1.0",
    "commit": "b60195a56383c9d3adf5aa00d4bb847421eb41c8"
   }
- ],
- "data_commit": "e87e23056848c46122ca489c44c137e3ffc684a8"
+ ]
 }

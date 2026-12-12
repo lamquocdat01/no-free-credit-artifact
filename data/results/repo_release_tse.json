@@ -1,0 +1,26 @@
+{
+ "tag": "tse-v1.0",
+ "tag_commit": "d6050e0948d9b8866f251783bf1a8907232e1a14",
+ "data_commit": "e87e23056848c46122ca489c44c137e3ffc684a8",
+ "repository": "https://github.com/lamquocdat01/no-free-credit-artifact",
+ "note": "IEEE TSE version: code and result files as of data_commit (cited in the manuscript); tag tse-v1.0 adds the rebuilt PDFs. repo_release.json is the release record of the base study (numbers v1.2) and feeds tools/make_numbers.py; it was overwritten at e538cba and restored here, so tools/check_numbers.py passes from this commit on (at the tag it stops on that file; the PDFs rebuild with identical text).",
+ "analysis_plan": {
+  "tag": "prereg-17-p6",
+  "commit": "b826998771201cd8798f856586eb5db77b22d761",
+  "sha256_PREREG_17_P6.md": "e56a1cc07dca60d6e51950a4b35c6a498093b277923f51eb8cd60b09b5a34626"
+ },
+ "previous": [
+  {
+   "version": "v1.2 (48-scene domain)",
+   "commit": "890465bd9267486d4e1aea348ab13fafee7cef13"
+  },
+  {
+   "version": "v1.1 (76 scenes)",
+   "commit": "22da0795de098af5e1bc229918e1a6d3b105997e"
+  },
+  {
+   "version": "v1.0 (78 scenes)",
+   "commit": "b60195a56383c9d3adf5aa00d4bb847421eb41c8"
+  }
+ ]
+}

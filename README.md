@@ -98,7 +98,10 @@ Set `THS_DATASETS` to the folder that holds the datasets (default `./datasets`).
 
 ## Citation
 
-See `CITATION.cff`. Release: tag `tse-v1.0`.
+See `CITATION.cff`. Release: tag `tse-v1.0` (record: `data/results/repo_release_tse.json`).
+Note: at the tag, `tools/check_numbers.py` stops because `data/results/repo_release.json` (release record of the base
+study, read by `tools/make_numbers.py`) had been overwritten; the next commit on `main` restores it. The PDFs rebuild
+from the tag with identical text. Use `main` to run the number check.
 
 ## Versions
 
