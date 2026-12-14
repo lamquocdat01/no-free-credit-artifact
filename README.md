@@ -4,6 +4,7 @@ Artifact for the manuscript *"No Free Credit: Simulation-Based Tests Cannot Shor
 Deep-Learning Perception Without a Measured Sim-to-Real Link"* (Dat Lam Quoc), prepared for IEEE Transactions on
 Software Engineering: `manuscript/main_tse.tex`, `manuscript/supplement_tse.tex` (build: `bash manuscript/build_tse.sh`).
 Repository: https://github.com/lamquocdat01/no-free-credit-artifact · release tag `tse-v1.0`.
+Manuscript as submitted: tag `tse-v1.2`; data and code unchanged since `tse-v1.0` (v1.2 changes only the AI-use statement).
 The extension E5–E7 (second system under test, challenged operating point, null-twin) was fixed in an analysis plan at
 tag `prereg-17-p6` (`prereg/PREREG_17_P6.md`, SHA-256 `e56a1cc07dca60d6e51950a4b35c6a498093b277923f51eb8cd60b09b5a34626`)
 before any of its detector runs. The numbers of the base study are those of commit 890465bd9267.
